@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sakura Neon — Portal de Animes</title>
 <meta name="claude:search" content="Portal de animes em português com notícias da semana, calendário da temporada com filtros por gênero, promoções de streaming e mangás em reais, ranking dos mais aguardados e matérias. Tema escuro com destaque rosa-neon, carrossel de destaque e fichas que abrem em janela. Parecido com um site de notícias de anime.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
 <meta name="description" content="Notícias de anime, calendário da temporada, promoções de streaming e mangás e os animes mais aguardados.">
 <style>
 :root{--bg:#07080c;--bg2:#10141d;--card:#161b26;--line:#243042;--txt:#e7ecf3;--mut:#93a1b5;--acc:#ff2d95;--acc2:#7ad7ff;--r:14px}
@@ -16,6 +17,19 @@ img{max-width:100%;display:block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 18px}
 h2.sec-title{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 6px;letter-spacing:.5px}
 h2.sec-title span{color:var(--acc);text-shadow:0 0 12px rgba(255,45,149,.6)}
+/* ===== neon cyberpunk (prefixo nf-) ===== */
+h2.sec-title,.hero-cap h1,.md-head h2{font-family:"Orbitron","Segoe UI",system-ui,sans-serif;font-weight:800;letter-spacing:.06em}
+h2.sec-title{font-size:clamp(1.35rem,2.8vw,2rem);text-transform:uppercase;color:#ffe6f3;margin:0 0 10px;
+ text-shadow:0 0 2px #fff,0 0 6px var(--acc),0 0 14px var(--acc),0 0 28px rgba(255,45,149,.75),0 0 52px rgba(255,45,149,.45);
+ animation:nf-flick 7s linear infinite}
+h2.sec-title span{color:#e6fbff;text-shadow:0 0 2px #fff,0 0 6px var(--acc2),0 0 14px var(--acc2),0 0 30px rgba(122,215,255,.7);animation:nf-fail 4.3s steps(1) infinite}
+section:nth-of-type(2n) h2.sec-title{animation-delay:-2.6s}
+section:nth-of-type(3n) h2.sec-title span{animation-delay:-1.7s}
+.hero-cap h1{color:#fff0f8;text-shadow:0 0 3px #fff,0 0 10px var(--acc),0 0 24px var(--acc),0 0 48px rgba(255,45,149,.55);animation:nf-flick 9s linear infinite}
+@keyframes nf-flick{0%,18%,20.5%,23%,61%,63.5%,100%{opacity:1;filter:none}
+ 19%,22%{opacity:.35;filter:brightness(.6)}62%{opacity:.6;filter:brightness(.75)}62.5%{opacity:.2;text-shadow:none}}
+@keyframes nf-fail{0%,40%,44%,46%,90%,100%{opacity:1}42%{opacity:.15;text-shadow:none}45%{opacity:.4}91%{opacity:.1;text-shadow:none}93%{opacity:.85}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 .sec-sub{color:var(--mut);margin:0 0 22px;font-size:.95rem}
 section{padding:56px 0}
 section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg))}
