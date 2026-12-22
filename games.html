@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Games — Sakura Neon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-<meta name="description" content="Games do Sakura Neon: Duelo Neon (jogo de cartas), Hana Neon Run e Memória neon, direto no navegador, no celular ou no computador.">
+<meta name="description" content="Games do Sakura Neon: Neon Defense (tower defense), Duelo Neon (jogo de cartas), Hana Neon Run e Memória neon, direto no navegador, no celular ou no computador.">
 <link rel="canonical" href="https://sakuraneon.com/games.html">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sakura Neon"><meta property="og:locale" content="pt_BR">
@@ -322,6 +322,63 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
 .gc-soon{cursor:default;border-style:dashed;opacity:.7}
 .gc-hint{color:var(--mut);margin:0 0 10px}
 .gc-hint[hidden]{display:none}
+.td-menu{background:radial-gradient(ellipse at 50% 0,#1a0b2e,#07080c 70%);border:1px solid var(--line);border-radius:14px;padding:18px}
+.td-menu[hidden],#tdGame[hidden]{display:none}
+.td-mh h3{margin:0 0 6px;font:800 clamp(1.3rem,4vw,1.8rem) "Orbitron",sans-serif;color:#ffe6f3;text-shadow:0 0 8px var(--acc),0 0 22px var(--acc)}
+.td-mh p{margin:0;color:var(--mut)}
+.td-opt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+.td-opt>span{min-width:96px;color:var(--mut);font-size:.9rem}
+.td-maps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin-top:14px}
+.td-map{display:flex;flex-direction:column;gap:4px;text-align:left;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--txt);cursor:pointer;font:inherit;transition:transform .2s,border-color .2s,box-shadow .2s}
+.td-map:hover:not(:disabled),.td-map:focus-visible{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 8px 22px rgba(255,45,149,.25);outline:none}
+.td-map:disabled{opacity:.45;cursor:not-allowed}
+.td-map canvas{width:100%;height:auto;border-radius:8px;display:block;margin-bottom:4px}
+.td-map span{font-size:.8rem;color:var(--mut)}
+.td-map .td-st{color:#ffe66d;letter-spacing:2px}
+.td-hud{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:10px;font-size:.92rem;color:var(--mut)}
+.td-hud b{color:var(--acc);font-size:1.05rem}
+.td-fill{flex:1}
+.td-hud button{padding:8px 12px;min-height:40px}
+.td-wrap{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 0 24px rgba(255,45,149,.15)}
+#tdCv{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:manipulation;background:#070814;cursor:crosshair}
+.td-res{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:rgba(5,6,13,.82);padding:10px;overflow:auto}
+.td-res[hidden]{display:none}
+.td-res h3{margin:0;font:800 clamp(1rem,4vw,1.7rem) "Orbitron",sans-serif;color:#ffe6f3;text-shadow:0 0 10px var(--acc)}
+.td-res p{margin:0;font-size:.92rem}
+.td-stars{font-size:clamp(1.2rem,5vw,2rem);color:#ffe66d;letter-spacing:4px;text-shadow:0 0 10px #ffe66d}
+.td-rb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.td-info{margin:10px 0;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:.9rem;min-height:3.5em}
+.td-info p{margin:6px 0}
+.td-info button:disabled{opacity:.45;cursor:not-allowed}
+.td-tip{color:var(--mut)}
+.td-modes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.td-modes span{color:var(--mut)}
+.td-modes button{padding:5px 10px;font-size:.8rem;min-height:32px}
+.td-spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px;margin:8px 0}
+.td-spb{display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:1px solid var(--acc2);border-radius:10px;background:#0f1622;color:var(--txt);cursor:pointer;font:inherit;transition:box-shadow .2s,transform .2s}
+.td-spb span{font-size:.8rem;color:var(--mut)}
+.td-spb em{font-style:normal;color:var(--acc);font-weight:700}
+.td-spb:hover:not(:disabled){box-shadow:0 0 14px rgba(122,215,255,.4);transform:translateY(-2px)}
+.td-shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.td-tw,.td-pw{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--txt);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.td-tw:hover:not(:disabled),.td-pw:hover:not(:disabled){transform:translateY(-3px);border-color:var(--c)}
+.td-tw.on,.td-pw.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 0 16px var(--c)}
+.td-tw.poor{opacity:.55}
+.td-tw:disabled,.td-pw:disabled{opacity:.35;cursor:not-allowed}
+.td-k{font-size:1.5rem;line-height:1.2;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;color:#ffe6f3;text-shadow:0 0 8px var(--c)}
+.td-tw b,.td-pw b{font-size:.74rem;text-align:center;line-height:1.15}
+.td-c{font-size:.72rem;color:var(--c);font-weight:700}
+.td-tw kbd{position:absolute;top:4px;left:7px;font:600 .62rem inherit;color:var(--mut)}
+.gc-art-td{background:linear-gradient(#070814,#160a26)}
+.gc-art-td i{position:absolute;left:0;right:0;top:50%;height:16px;margin-top:-8px;background:#0a0b14;box-shadow:0 0 0 2px rgba(255,45,149,.7),0 0 14px rgba(255,45,149,.6)}
+.gc-art-td i::after{content:"";position:absolute;inset:6px 0;background:repeating-linear-gradient(90deg,#7ad7ff 0 6px,transparent 6px 30px);opacity:.6;animation:gc-flow 1.5s linear infinite}
+@keyframes gc-flow{to{background-position:30px 0}}
+.gc-art-td b{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:#121826;border:2px solid var(--acc);font:400 1.2rem "Yu Mincho",serif;color:#ffe6f3;transition:transform .35s}
+.gc-art-td b:nth-of-type(1){transform:translateY(-34px)}
+.gc-art-td b:nth-of-type(2){transform:translateY(34px);border-color:#c77dff}
+.gc-art-td b:nth-of-type(3){transform:translateY(-34px);border-color:#ffb02e}
+.gc-card:hover .gc-art-td b{box-shadow:0 0 14px currentColor}
+.gc-card:hover .gc-art-td b:nth-of-type(2){transform:translateY(28px) scale(1.1)}
 </style>
 </head>
 <body>
@@ -352,6 +409,10 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
    <h2 class="sec-title">Sakura <span>Games</span></h2>
    <p class="sec-sub">Jogos rápidos no clima do Sakura Neon, direto no navegador, no celular ou no computador. Novos jogos chegam em breve.</p>
    <div class="gc-grid" id="mgTabs" role="group" aria-label="Escolha o jogo">
+    <button class="gc-card" data-g="td" aria-pressed="false" aria-controls="mg-td">
+     <span class="gc-art gc-art-td" aria-hidden="true"><i></i><b>光</b><b>雷</b><b>砲</b></span>
+     <span class="gc-body"><span class="gc-tag">Tower defense · Novo</span><b class="gc-t">Neon Defense</b><span class="gc-d">6 mapas, 6 torres com especializações, poderes e chefes. Defenda o núcleo de Neo-Tóquio.</span><span class="gc-play">Jogar ▸</span></span>
+    </button>
     <button class="gc-card" data-g="duel" aria-pressed="false" aria-controls="mg-duel">
      <span class="gc-art gc-art-duel" aria-hidden="true"><i>龍</i><i>雷</i><i>侍</i></span>
      <span class="gc-body"><span class="gc-tag">Cartas · Estratégia</span><b class="gc-t">Duelo Neon</b><span class="gc-d">Monte seu campo, use mágicas e zere os 4000 PV da IA.</span><span class="gc-play">Jogar ▸</span></span>
@@ -371,6 +432,25 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
    </div>
    <p class="gc-hint" id="mgHint">Escolha um jogo acima para começar.</p>
 
+
+   <div class="mg-panel" id="mg-td" hidden>
+    <div class="td-menu" id="tdMenuBox"></div>
+    <div id="tdGame" hidden>
+     <div class="td-hud"><span>Créditos <b id="tdCr">0</b></span><span>Vidas <b id="tdLv">0</b></span><span>Onda <b id="tdWv">0</b></span><span class="td-fill"></span>
+      <button class="btn-neon" id="tdNext">Iniciar onda 1</button><button class="btn-ghost" id="tdAuto" aria-pressed="false">Auto</button><button class="btn-ghost" id="tdSpd">Velocidade 1x</button><button class="btn-ghost" id="tdPause">Pausar</button><button class="btn-ghost" id="tdBack">Mapas</button></div>
+     <div class="td-wrap"><canvas id="tdCv" width="960" height="540" aria-label="Mapa do Neon Defense"></canvas><div class="td-res" id="tdRes" hidden></div></div>
+     <div class="td-info" id="tdInfo" aria-live="polite"></div>
+     <div class="td-shop" id="tdShop" aria-label="Torres e poderes"></div>
+    </div>
+    <details class="note dl-help"><summary>Como jogar</summary>
+     <p><b>Objetivo:</b> os inimigos seguem o caminho neon até o núcleo (核). Cada um que chega tira 1 vida, e um chefe tira 5. Sobreviva a todas as ondas para vencer o mapa.</p>
+     <p><b>Torres:</b> Laser Pulso (rápida, um alvo), Canhão de Plasma (explosão em área), Campo Crio (deixa os inimigos lentos), Torre Tesla (raio em cadeia que ignora blindagem), Railgun (atravessa a fila inteira) e Servidor Cripto (não ataca, mas gera créditos a cada onda). Novas torres são liberadas nos mapas 2 e 3.</p>
+     <p><b>Melhorias:</b> cada torre tem 3 níveis. No nível 3 você escolhe uma de duas especializações, que mudam o jeito de jogar. Também dá para escolher o alvo (primeiro, último, mais forte ou mais perto) e vender por 70% do valor gasto.</p>
+     <p><b>Inimigos:</b> drones, motos hacker (rápidas), enxames, mechas blindados (a blindagem reduz o dano de cada golpe), androides que se regeneram e o Titã Corporativo, que aparece como chefe.</p>
+     <p><b>Poderes:</b> Ataque orbital (dano enorme numa área à sua escolha) e PEM (atordoa todos os inimigos, liberado no mapa 3). Chamar a próxima onda antes da hora dá créditos de bônus.</p>
+     <p><b>Estrelas:</b> 3 estrelas se sobrarem 90% das vidas, 2 se sobrar metade. Tudo é original do Sakura Neon e o progresso fica salvo neste navegador.</p>
+    </details>
+   </div>
 
    <div class="mg-panel" id="mg-duel" hidden>
     <div class="dl-board">
@@ -499,9 +579,304 @@ const rn=(()=>{
 })();
 
 /* --- abrir seção e trocar de jogo --- */
+/* --- Neon Defense (tower defense) --- */
+const td=(()=>{
+const cv=$('tdCv'),cx=cv.getContext('2d'),W=960,H=540,T=60,CO=16,RO=9;
+const MAPS=[
+ {n:'Distrito Neon',w:10,p:[[[-1,4],[4,4],[4,1],[10,1],[10,7],[16,7]]]},
+ {n:'Mercado Noturno',w:12,p:[[[-1,1],[13,1],[13,4],[2,4],[2,7],[16,7]]]},
+ {n:'Porto de Dados',w:14,p:[[[-1,7],[3,7],[3,2],[7,2],[7,6],[11,6],[11,1],[16,1]]]},
+ {n:'Arranha-Céus',w:15,p:[[[8,-1],[8,3],[2,3],[2,6],[13,6],[13,2],[16,2]]]},
+ {n:'Esgoto Cromado',w:16,p:[[[-1,1],[14,1],[14,3],[1,3],[1,5],[14,5],[14,7],[-1,7]]]},
+ {n:'Torre Corporativa',w:20,p:[[[-1,1],[14,1],[14,3],[2,3],[2,5],[16,5]],[[-1,7],[11,7],[11,5],[16,5]]]}
+];
+const TW={
+ laser:{n:'Laser Pulso',k:'光',c:'#ff2d95',cost:100,up:[75,150],d:'Tiro rápido em um alvo. Barato e versátil.',
+  lv:[{dm:10,r:2.4,f:.4},{dm:17,r:2.6,f:.34},{dm:28,r:2.8,f:.28}],
+  sp:[{n:'Laser Duplo',cost:240,d:'Atinge 2 alvos ao mesmo tempo.',m:{dm:40,f:.24,multi:2}},{n:'Laser Sniper',cost:260,d:'Alcance enorme e muito dano por tiro.',m:{dm:120,r:4.6,f:.75}}]},
+ plasma:{n:'Canhão de Plasma',k:'砲',c:'#ffb02e',cost:160,up:[110,200],d:'Projétil que explode e atinge grupos.',
+  lv:[{dm:26,r:2.2,f:1.4,ar:.9},{dm:42,r:2.3,f:1.25,ar:1},{dm:66,r:2.4,f:1.1,ar:1.1}],
+  sp:[{n:'Fragmentação',cost:320,d:'Explosão bem maior e mais forte.',m:{dm:100,ar:1.7}},{n:'Plasma Incendiário',cost:300,d:'Deixa os inimigos queimando por 3 s.',m:{dm:80,burn:30}}]},
+ cryo:{n:'Campo Crio',k:'氷',c:'#7ad7ff',cost:130,up:[90,170],d:'Aura que deixa lentos os inimigos por perto e causa dano leve.',
+  lv:[{dm:4,r:1.7,f:.5,slow:.35},{dm:7,r:1.9,f:.5,slow:.45},{dm:11,r:2.1,f:.5,slow:.55}],
+  sp:[{n:'Zero Absoluto',cost:280,d:'Lentidão máxima e chance de congelar.',m:{slow:.65,frz:.12}},{n:'Choque Térmico',cost:260,d:'Mais dano, e quem está na aura leva +25% de dano de tudo.',m:{dm:26,vuln:1}}]},
+ tesla:{n:'Torre Tesla',k:'雷',c:'#c77dff',cost:220,up:[150,260],d:'Raio em cadeia que ignora blindagem.',
+  lv:[{dm:18,r:2.3,f:1,ch:3},{dm:28,r:2.4,f:.9,ch:4},{dm:42,r:2.5,f:.8,ch:5}],
+  sp:[{n:'Tempestade',cost:420,d:'O raio salta por até 9 inimigos.',m:{dm:55,ch:9}},{n:'Pulso Atordoante',cost:400,d:'Dano maior e chance de atordoar.',m:{dm:70,stun:.3}}]},
+ rail:{n:'Railgun',k:'槍',c:'#3ddc97',cost:300,up:[220,380],d:'Disparo lento que atravessa todos em linha.',
+  lv:[{dm:150,r:4.5,f:2.6},{dm:240,r:4.8,f:2.4},{dm:370,r:5.2,f:2.2}],
+  sp:[{n:'Núcleo Perfurante',cost:620,d:'Ignora blindagem e dispara mais rápido.',m:{dm:520,f:1.8,ap:1}},{n:'Sobrecarga Cinética',cost:600,d:'Tiro devastador, ideal contra chefes.',m:{dm:1100,f:3}}]},
+ miner:{n:'Servidor Cripto',k:'金',c:'#ffe66d',cost:200,up:[170,280],d:'Não ataca: gera créditos a cada onda.',
+  lv:[{inc:40},{inc:70},{inc:110}],
+  sp:[{n:'Fazenda de Dados',cost:420,d:'Renda muito maior por onda.',m:{inc:190}},{n:'Rede de Suporte',cost:380,d:'Renda média e +25% de dano nas torres vizinhas.',m:{inc:90,buff:.25}}]}
+};
+const TK=Object.keys(TW),UNL={laser:0,plasma:0,cryo:0,tesla:1,miner:1,rail:2};
+const EN={
+ drone:{hp:38,s:1.15,a:0,rw:5,c:'#ff2d95',r:11},
+ moto:{hp:26,s:2.1,a:0,rw:6,c:'#7ad7ff',r:10},
+ swarm:{hp:12,s:1.7,a:0,rw:2,c:'#ffe66d',r:7},
+ mecha:{hp:170,s:.6,a:6,rw:15,c:'#ffb02e',r:16},
+ regen:{hp:95,s:.9,a:2,rw:12,c:'#3ddc97',r:13,rg:.05},
+ boss:{hp:1500,s:.42,a:10,rw:150,c:'#ff4d6d',r:24}
+};
+const DF={easy:{n:'Fácil',hp:.8,cr:400,lv:25},normal:{n:'Normal',hp:1,cr:320,lv:20},hard:{n:'Difícil',hp:1.3,cr:280,lv:12}};
+const MODES=[['first','Primeiro'],['last','Último'],['strong','Mais forte'],['close','Mais perto']];
+let sv=ls.get('sn-td',{u:1,s:{},r:{}});const save=()=>ls.set('sn-td',sv);
+const menu={mode:'camp',diff:'normal'};
+let G=null,bg=null,raf=0,last=0,run=false,mouse=null,uiT=0;
+const px=([c,r])=>[(c+.5)*T,(r+.5)*T];
+const avail=k=>UNL[k]<=Math.max(G.lvl,G.endless?sv.u-1:0);
+const empOk=()=>G&&Math.max(G.lvl,G.endless?sv.u-1:0)>=2;
+const dist=(t,e)=>Math.hypot(e.x-t.cx,e.y-t.cy);
+const inR=(t,e,r)=>dist(t,e)<=r*T+e.r*.5;
+
+function poly(c,pts){c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1])}
+function buildMap(m){const block=new Set();
+ m.p.forEach(pl=>{for(let i=1;i<pl.length;i++){const[a,b]=pl[i-1],[c,d]=pl[i],n=Math.max(Math.abs(c-a),Math.abs(d-b));
+  for(let k=0;k<=n;k++){const x=a+Math.sign(c-a)*k,y=b+Math.sign(d-b)*k;if(x>=0&&x<CO&&y>=0&&y<RO)block.add(x+','+y)}}});
+ return{paths:m.p.map(pl=>({pts:pl.map(px)})),block}}
+function drawBg(){const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');
+ const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070814');g.addColorStop(1,'#160a26');c.fillStyle=g;c.fillRect(0,0,W,H);
+ c.fillStyle='rgba(122,215,255,.04)';let x=0,s=G.lvl*7+3;while(x<W){s=(s*9301+49297)%233280;const w=30+s%50,h=60+s%180;c.fillRect(x,H-h,w,h);x+=w+4}
+ for(let r=0;r<RO;r++)for(let q=0;q<CO;q++)if(!G.block.has(q+','+r)){c.fillStyle='rgba(122,215,255,.04)';c.fillRect(q*T+4,r*T+4,T-8,T-8)}
+ c.strokeStyle='rgba(122,215,255,.07)';c.lineWidth=1;
+ for(let q=0;q<=CO;q++){c.beginPath();c.moveTo(q*T,0);c.lineTo(q*T,H);c.stroke()}
+ for(let r=0;r<=RO;r++){c.beginPath();c.moveTo(0,r*T);c.lineTo(W,r*T);c.stroke()}
+ c.lineJoin='round';c.lineCap='square';
+ for(const p of G.paths){poly(c,p.pts);c.strokeStyle='rgba(255,45,149,.6)';c.lineWidth=T*.9;c.shadowColor='#ff2d95';c.shadowBlur=18;c.stroke();c.shadowBlur=0}
+ for(const p of G.paths){poly(c,p.pts);c.strokeStyle='#0a0b14';c.lineWidth=T*.78;c.stroke()}
+ bg=o}
+
+/* ---------- jogo ---------- */
+function start(lvl){const m=MAPS[lvl],d=DF[menu.diff],mp=buildMap(m);
+ G={lvl,m,diff:menu.diff,endless:menu.mode==='inf',paths:mp.paths,block:mp.block,cr:d.cr+(menu.mode==='inf'?0:30*lvl),lv:d.lv,mlv:d.lv,wave:0,W:menu.mode==='inf'?Infinity:m.w,
+  en:[],tw:[],pr:[],fx:[],q:[],sq:0,open:false,t:0,spd:1,auto:false,paused:false,over:false,place:null,sel:null,arm:null,cd:{orb:0,emp:0},kills:0,autoT:0};
+ drawBg();$('tdMenuBox').hidden=true;$('tdGame').hidden=false;$('tdRes').hidden=true;
+ shop();info();
+ const nw=lvl>0&&!G.endless?TK.filter(k=>UNL[k]===lvl).map(k=>TW[k].n):[];
+ banner(`${lvl+1}. ${m.n}`,nw.length?`Nova torre: ${nw.join(' e ')}`:(lvl===2&&!G.endless?'Novo poder: PEM':G.endless?'Modo infinito':`${m.w} ondas`));
+ resume()}
+function makeWave(i){const L=G.lvl,mul=(1+(G.endless?0:.14*L*Math.min(1,(i+2)/8)))*(1+.15*i+(G.endless?.025:.012)*i*i)*DF[G.diff].hp,q=[],np=G.paths.length;let pi=0;
+ const add=(t,n,g,hm=1)=>{for(let k=0;k<n;k++)q.push({t,g,m:mul*hm,mini:hm<.6,p:(pi++)%np,rw:Math.round(EN[t].rw*(1+.04*i))});q[q.length-1].g+=1.2};
+ add('drone',6+Math.floor(i*1.5),.85);
+ if(i>=2)add('moto',2+Math.floor(i*.7),.55);
+ if(i>=3&&i%2===1)add('swarm',8+i,.22);
+ if(i>=5)add('mecha',1+Math.floor((i-4)/2),2);
+ if(i>=7)add('regen',1+Math.floor((i-6)/2),1.5);
+ if(G.endless){if((i+1)%10===0)add('boss',1+Math.floor(i/20),4)}
+ else if(i===G.W-1)add('boss',L>=5?2:1,5,L>=5?.75:1);
+ else if(L>=2&&i===Math.floor(G.W/2))add('boss',1,1,.45);
+ return q}
+function spawn(it){const d=EN[it.t],p=G.paths[it.p].pts,hp=d.hp*it.m;
+ G.en.push({t:it.t,s:d.s,a:d.a,c:d.c,r:it.mini?19:d.r,rg:d.rg||0,rw:it.rw,hp,mx:hp,p:it.p,seg:1,x:p[0][0],y:p[0][1],prog:0,dir:0,slow:0,stun:0,burn:0,bd:0,vuln:0,hitT:0})}
+function nextWave(){if(!G||G.over||G.q.length||G.wave>=G.W)return;
+ if(G.en.length){const b=10+2*G.wave;G.cr+=b;txt(W/2,74,`Chamada antecipada +${b}`,'#ffe66d',1.4)}
+ G.q=makeWave(G.wave);G.sq=0;G.wave++;G.open=true;G.autoT=0;
+ for(const tw of G.tw)if(tw.t==='miner'){const v=st(tw).inc;G.cr+=v;txt(tw.cx,tw.cy-26,'+'+v,'#ffe66d',1.2)}
+ if(G.q.some(x=>x.t==='boss'))banner('Alerta','Chefe corporativo se aproximando!');
+ ui()}
+function st(tw){const D=TW[tw.t],s={...D.lv[tw.lv]};if(tw.sp>=0)Object.assign(s,D.sp[tw.sp].m);if(s.dm)s.dm*=tw.bf||1;return s}
+function buffs(){for(const t of G.tw){t.bf=1;for(const m of G.tw)if(m!==t&&m.t==='miner'){const b=st(m).buff;if(b&&Math.hypot(m.cx-t.cx,m.cy-t.cy)<=2.2*T)t.bf+=b}}}
+function hit(e,d,ap,quiet){if(e.dead)return;if(e.vuln>0)d*=1.25;if(!ap)d=Math.max(d*.25,d-e.a);e.hp-=d;if(!quiet)e.hitT=.08;
+ if(e.hp<=0){e.dead=1;G.cr+=e.rw;G.kills++;G.fx.push({k:'boom',x:e.x,y:e.y,r:e.r*1.6,c:e.c,t:0,life:.4});txt(e.x,e.y-e.r,'+'+e.rw,'#ffe66d',.8)}}
+function txt(x,y,s,c,life){G.fx.push({k:'txt',x,y,s,c,t:0,life})}
+function banner(a,b){G.fx=G.fx.filter(f=>f.k!=='ban');G.fx.push({k:'ban',a,b,t:0,life:3})}
+function targets(tw,r){const a=G.en.filter(e=>!e.dead&&inR(tw,e,r)),m=tw.mode;
+ a.sort(m==='last'?(x,y)=>x.prog-y.prog:m==='strong'?(x,y)=>y.hp-x.hp:m==='close'?(x,y)=>dist(tw,x)-dist(tw,y):(x,y)=>y.prog-x.prog);return a}
+function fire(tw,dt){if(tw.t==='miner')return;const s=st(tw),c=TW[tw.t].c;tw.cd-=dt;
+ if(tw.t==='cryo'){if(tw.cd<=0){tw.cd=s.f;let any=0;for(const e of G.en)if(!e.dead&&inR(tw,e,s.r)){any=1;hit(e,s.dm,0,1);if(s.frz&&Math.random()<s.frz)e.stun=Math.max(e.stun,1)}
+  if(any)G.fx.push({k:'ring',x:tw.cx,y:tw.cy,r:s.r*T,c,t:0,life:.45})}return}
+ const ts=targets(tw,s.r);if(!ts.length)return;const e0=ts[0];tw.ang=Math.atan2(e0.y-tw.cy,e0.x-tw.cx);if(tw.cd>0)return;tw.cd=s.f;
+ if(tw.t==='laser'){for(const e of ts.slice(0,s.multi||1)){G.fx.push({k:'beam',x1:tw.cx,y1:tw.cy,x2:e.x,y2:e.y,c,w:s.r>4?4:2.5,t:0,life:.09});hit(e,s.dm)}}
+ else if(tw.t==='plasma')G.pr.push({x:tw.cx+Math.cos(tw.ang)*22,y:tw.cy+Math.sin(tw.ang)*22,e:e0,tx:e0.x,ty:e0.y,dm:s.dm,ar:s.ar*T,burn:s.burn||0,c});
+ else if(tw.t==='tesla'){let cur=e0,x1=tw.cx,y1=tw.cy;const hs=new Set();
+  for(let k=0;k<s.ch&&cur;k++){hs.add(cur);G.fx.push({k:'zap',x1,y1,x2:cur.x,y2:cur.y,c,t:0,life:.16});hit(cur,s.dm,1);if(s.stun&&Math.random()<s.stun)cur.stun=Math.max(cur.stun,.7);
+   x1=cur.x;y1=cur.y;let nb=null,bd=1.8*T;for(const e of G.en){if(hs.has(e)||e.dead)continue;const d=Math.hypot(e.x-x1,e.y-y1);if(d<bd){bd=d;nb=e}}cur=nb}}
+ else if(tw.t==='rail'){const L=s.r*T,ux=Math.cos(tw.ang),uy=Math.sin(tw.ang);
+  for(const e of G.en){const rx=e.x-tw.cx,ry=e.y-tw.cy,pr=rx*ux+ry*uy;if(pr<0||pr>L+e.r)continue;if(Math.abs(rx*uy-ry*ux)<e.r+8)hit(e,s.dm,s.ap)}
+  G.fx.push({k:'rail',x1:tw.cx,y1:tw.cy,x2:tw.cx+ux*L,y2:tw.cy+uy*L,c,t:0,life:.32})}}
+function step(dt){G.t+=dt;G.cd.orb=Math.max(0,G.cd.orb-dt);G.cd.emp=Math.max(0,G.cd.emp-dt);
+ if(G.q.length){G.sq-=dt;while(G.sq<=0&&G.q.length){const it=G.q.shift();spawn(it);G.sq+=it.g}}
+ for(const e of G.en){e.slow=0;e.vuln=Math.max(0,e.vuln-dt);e.hitT=Math.max(0,e.hitT-dt)}
+ for(const tw of G.tw)if(tw.t==='cryo'){const s=st(tw);for(const e of G.en)if(inR(tw,e,s.r)){e.slow=Math.max(e.slow,s.slow);if(s.vuln)e.vuln=.3}}
+ for(const e of G.en){if(e.dead)continue;if(e.stun>0)e.stun-=dt;
+  if(e.burn>0){e.burn-=dt;hit(e,e.bd*dt,1,1);if(e.burn<=0)e.bd=0}else if(e.rg&&e.hp<e.mx)e.hp=Math.min(e.mx,e.hp+e.rg*e.mx*dt);
+  if(e.dead)continue;
+  let v=e.s*T*(1-e.slow)*(e.stun>0?0:1)*dt;e.prog+=v;const pts=G.paths[e.p].pts;
+  while(v>0&&e.seg<pts.length){const[tx,ty]=pts[e.seg],dx=tx-e.x,dy=ty-e.y,dd=Math.hypot(dx,dy);
+   if(dd<=v){e.x=tx;e.y=ty;e.seg++;v-=dd}else{e.x+=dx/dd*v;e.y+=dy/dd*v;e.dir=Math.atan2(dy,dx);v=0}}
+  if(e.seg>=pts.length){e.dead=1;G.lv-=e.t==='boss'?5:1;G.fx.push({k:'flash',c:'255,45,85',t:0,life:.35})}}
+ for(const tw of G.tw)fire(tw,dt);
+ for(const p of G.pr){if(p.e&&!p.e.dead){p.tx=p.e.x;p.ty=p.e.y}const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx,dy),v=9*T*dt;
+  if(d<=v){p.done=1;for(const e of G.en)if(!e.dead&&Math.hypot(e.x-p.tx,e.y-p.ty)<=p.ar+e.r*.5){hit(e,p.dm);if(p.burn){e.burn=3;e.bd=Math.max(e.bd,p.burn)}}
+   G.fx.push({k:'boom',x:p.tx,y:p.ty,r:p.ar,c:p.c,t:0,life:.35})}else{p.x+=dx/d*v;p.y+=dy/d*v}}
+ G.pr=G.pr.filter(p=>!p.done);G.en=G.en.filter(e=>!e.dead);
+ for(const f of G.fx)f.t+=dt;G.fx=G.fx.filter(f=>f.t<f.life);
+ if(G.lv<=0){G.lv=0;return end(false)}
+ if(G.open&&!G.q.length&&!G.en.length){G.open=false;const b=15+3*G.wave;G.cr+=b;txt(W/2,44,`Onda ${G.wave} concluída  +${b}`,'#3ddc97',1.8);
+  if(G.wave>=G.W)return end(true);if(G.auto)G.autoT=1.5}
+ if(G.autoT>0){G.autoT-=dt;if(G.autoT<=0&&!G.open)nextWave()}}
+function end(win){G.over=true;run=false;cancelAnimationFrame(raf);G.sel=null;G.place=null;G.arm=null;draw();let h;
+ if(G.endless){const w=Math.max(0,G.wave-1),best=sv.r[G.lvl]||0;if(w>best){sv.r[G.lvl]=w;save()}
+  h=`<h3>Fim do modo infinito</h3><p>Você sobreviveu a ${w} ondas${w>best?' · novo recorde!':''}.</p>`}
+ else if(win){const r=G.lv/G.mlv,s=r>=.9?3:r>=.5?2:1;sv.s[G.lvl]=Math.max(sv.s[G.lvl]||0,s);sv.u=Math.max(sv.u,Math.min(MAPS.length,G.lvl+2));save();
+  h=`<h3>${G.lvl===MAPS.length-1?'Campanha concluída!':'Vitória!'}</h3><p class="td-stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</p><p>${esc(G.m.n)} defendido com ${G.lv} de ${G.mlv} vidas.</p>`}
+ else h=`<h3>O núcleo caiu</h3><p>Você chegou à onda ${G.wave} de ${G.W}.</p>`;
+ const nx=!G.endless&&win&&G.lvl+1<MAPS.length?`<button class="btn-neon" data-r="next">Próximo mapa</button>`:'';
+ const r=$('tdRes');r.innerHTML=h+`<div class="td-rb">${nx}<button class="${nx?'btn-ghost':'btn-neon'}" data-r="again">Jogar de novo</button><button class="btn-ghost" data-r="menu">Mapas</button></div>`;r.hidden=false;info();ui()}
+function orbital(x,y){if(G.cd.orb>0)return;G.arm=null;G.cd.orb=40;const dm=180+30*G.wave;
+ for(const e of G.en)if(!e.dead&&Math.hypot(e.x-x,e.y-y)<=1.7*T)hit(e,dm,1);G.fx.push({k:'orb',x,y,t:0,life:.6});ui()}
+function emp(){if(!empOk()||G.cd.emp>0)return;G.cd.emp=65;for(const e of G.en){e.stun=Math.max(e.stun,2.5);hit(e,20,1)}G.fx.push({k:'flash',c:'122,215,255',t:0,life:.5});ui()}
+function canBuild(q,r){return q>=0&&q<CO&&r>=0&&r<RO&&!G.block.has(q+','+r)&&!G.tw.some(t=>t.q===q&&t.r===r)}
+function build(k,q,r){const c=TW[k].cost;G.cr-=c;const tw={t:k,q,r,cx:(q+.5)*T,cy:(r+.5)*T,lv:0,sp:-1,cd:0,ang:-Math.PI/2,spent:c,mode:'first',bf:1};
+ G.tw.push(tw);buffs();G.fx.push({k:'ring',x:tw.cx,y:tw.cy,r:34,c:TW[k].c,t:0,life:.4})}
+
+/* ---------- desenho ---------- */
+const clampP=([x,y])=>[Math.min(Math.max(x,20),W-20),Math.min(Math.max(y,20),H-20)];
+function hexP(x,y,r,rot=0){cx.beginPath();for(let i=0;i<6;i++){const a=rot+i*Math.PI/3;cx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}cx.closePath()}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+function drawTw(tw,ghost){const D=TW[tw.t],x=tw.cx,y=tw.cy,c=D.c;cx.save();if(ghost)cx.globalAlpha=.55;
+ cx.fillStyle='#121826';cx.strokeStyle=c;cx.lineWidth=2;rr(x-22,y-22,44,44,9);cx.fill();cx.stroke();
+ if(tw.t==='cryo'){hexP(x,y,16+Math.sin(G.t*4)*1.5,G.t*.6);cx.stroke()}
+ else if(tw.t==='tesla'){cx.beginPath();cx.arc(x,y,16,0,7);cx.stroke();if(Math.random()<.3){cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+(Math.random()-.5)*36,y+(Math.random()-.5)*36);cx.stroke()}}
+ if(tw.t!=='cryo'&&tw.t!=='miner'){cx.translate(x,y);cx.rotate(tw.ang);cx.fillStyle=c;const L=tw.t==='rail'?32:tw.t==='plasma'?20:24,w=tw.t==='plasma'?10:tw.t==='rail'?6:5;
+  cx.fillRect(6,-w/2,L,w);if(tw.sp===0&&tw.t==='laser')cx.fillRect(6,-w/2-6,L-4,3);cx.setTransform(1,0,0,1,0,0)}
+ cx.fillStyle='#ffe6f3';cx.font='bold 17px "Yu Mincho","Hiragino Mincho ProN",serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(D.k,x,y+1);
+ cx.fillStyle=c;for(let i=0;i<=tw.lv;i++)cx.fillRect(x-13+i*10,y+16,7,3);
+ if(tw.sp>=0){cx.fillStyle='#ffe66d';cx.font='13px sans-serif';cx.fillText('★',x+17,y-17)}
+ cx.restore()}
+function drawEn(e){const{x,y,r,c}=e;cx.save();cx.translate(x,y);cx.fillStyle=e.hitT>0?'#ffffff':'#0b0d18';cx.strokeStyle=c;cx.lineWidth=2.5;cx.beginPath();
+ if(e.t==='drone'){cx.rotate(e.dir);cx.moveTo(r,0);cx.lineTo(-r*.8,r*.8);cx.lineTo(-r*.35,0);cx.lineTo(-r*.8,-r*.8)}
+ else if(e.t==='moto'){cx.rotate(e.dir);cx.moveTo(r*1.3,0);cx.lineTo(0,r*.6);cx.lineTo(-r*1.1,0);cx.lineTo(0,-r*.6)}
+ else if(e.t==='mecha')cx.rect(-r,-r,2*r,2*r);
+ else if(e.t==='boss'){for(let i=0;i<8;i++){const a=i*Math.PI/4+G.t*.5;cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}}
+ else cx.arc(0,0,r,0,7);
+ cx.closePath();cx.fill();cx.stroke();cx.fillStyle=c;
+ if(e.t==='mecha')cx.fillRect(-r*.4,-r*.4,r*.8,r*.8);
+ else if(e.t==='regen'){cx.fillRect(-6,-1.5,12,3);cx.fillRect(-1.5,-6,3,12)}
+ else if(e.t==='boss'){cx.beginPath();cx.arc(0,0,r*.42,0,7);cx.fill();cx.strokeStyle='#ffe6f3';cx.beginPath();cx.arc(0,0,r*1.25,G.t*2,G.t*2+1.5);cx.stroke()}
+ cx.restore();
+ if(e.slow>0){cx.strokeStyle='rgba(122,215,255,.8)';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,r+4,0,7);cx.stroke()}
+ if(e.stun>0){cx.strokeStyle='#ffe66d';cx.setLineDash([4,4]);cx.beginPath();cx.arc(x,y,r+7,0,7);cx.stroke();cx.setLineDash([])}
+ if(e.burn>0){cx.fillStyle='#ffb02e';cx.fillRect(x-3+Math.sin(G.t*20)*4,y-r-6,4,4)}
+ if(e.hp<e.mx){const w=Math.max(22,r*2);cx.fillStyle='rgba(0,0,0,.7)';cx.fillRect(x-w/2,y-r-12,w,4);cx.fillStyle=e.t==='boss'?'#ff4d6d':'#3ddc97';cx.fillRect(x-w/2,y-r-12,w*Math.max(0,e.hp/e.mx),4)}}
+function draw(){if(!G||!bg)return;cx.drawImage(bg,0,0);
+ cx.save();cx.setLineDash([8,22]);cx.lineDashOffset=-G.t*50;cx.strokeStyle='rgba(122,215,255,.35)';cx.lineWidth=2;for(const p of G.paths){poly(cx,p.pts);cx.stroke()}cx.restore();
+ for(const p of G.paths){const[a,b]=clampP(p.pts[0]);cx.strokeStyle='#c77dff';cx.lineWidth=3;hexP(a,b,14+Math.sin(G.t*3)*2,G.t);cx.stroke()}
+ {const[a,b]=clampP(G.paths[0].pts.at(-1)),k=G.lv/G.mlv;cx.save();cx.shadowColor=k>.5?'#7ad7ff':'#ff4d6d';cx.shadowBlur=20;cx.fillStyle='#0b0d18';cx.strokeStyle=k>.5?'#7ad7ff':'#ff4d6d';cx.lineWidth=3;
+  hexP(a,b,22,-G.t*.8);cx.fill();cx.stroke();cx.restore();cx.fillStyle=cx.strokeStyle;cx.font='bold 14px "Yu Mincho",serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('核',a,b+1)}
+ if(G.sel){const s=st(G.sel),c=TW[G.sel.t].c;if(s.r){cx.fillStyle=c+'1a';cx.strokeStyle=c+'99';cx.lineWidth=1.5;cx.beginPath();cx.arc(G.sel.cx,G.sel.cy,s.r*T,0,7);cx.fill();cx.stroke()}
+  cx.strokeStyle='#ffffff';cx.lineWidth=2;rr(G.sel.cx-26,G.sel.cy-26,52,52,11);cx.stroke()}
+ for(const tw of G.tw)drawTw(tw);
+ if(G.place&&mouse){const q=Math.floor(mouse[0]/T),r=Math.floor(mouse[1]/T);if(q>=0&&q<CO&&r>=0&&r<RO){const ok=canBuild(q,r)&&G.cr>=TW[G.place].cost,g={t:G.place,cx:(q+.5)*T,cy:(r+.5)*T,lv:0,sp:-1,ang:-Math.PI/2};
+  const s=TW[G.place].lv[0];if(s.r){cx.fillStyle=ok?'rgba(122,215,255,.1)':'rgba(255,77,109,.12)';cx.strokeStyle=ok?'rgba(122,215,255,.6)':'rgba(255,77,109,.7)';cx.beginPath();cx.arc(g.cx,g.cy,s.r*T,0,7);cx.fill();cx.stroke()}
+  if(ok)drawTw(g,true);else{cx.fillStyle='rgba(255,77,109,.3)';cx.fillRect(q*T+2,r*T+2,T-4,T-4)}}}
+ for(const e of G.en)drawEn(e);
+ cx.save();cx.globalCompositeOperation='lighter';
+ for(const p of G.pr){cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,6,0,7);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.arc(p.x,p.y,2.5,0,7);cx.fill()}
+ for(const f of G.fx){const k=f.t/f.life,a=1-k;cx.globalAlpha=Math.max(0,a);
+  if(f.k==='beam'){cx.strokeStyle=f.c;cx.lineWidth=f.w;cx.beginPath();cx.moveTo(f.x1,f.y1);cx.lineTo(f.x2,f.y2);cx.stroke()}
+  else if(f.k==='zap'){cx.strokeStyle=f.c;cx.lineWidth=2;cx.beginPath();cx.moveTo(f.x1,f.y1);for(let i=1;i<6;i++){const u=i/6;cx.lineTo(f.x1+(f.x2-f.x1)*u+(Math.random()-.5)*14,f.y1+(f.y2-f.y1)*u+(Math.random()-.5)*14)}cx.lineTo(f.x2,f.y2);cx.stroke()}
+  else if(f.k==='rail'){cx.strokeStyle=f.c;cx.lineWidth=9*a+1;cx.beginPath();cx.moveTo(f.x1,f.y1);cx.lineTo(f.x2,f.y2);cx.stroke();cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke()}
+  else if(f.k==='ring'){cx.strokeStyle=f.c;cx.lineWidth=2;cx.beginPath();cx.arc(f.x,f.y,f.r*(.6+.4*k),0,7);cx.stroke()}
+  else if(f.k==='boom'){cx.fillStyle=f.c;cx.globalAlpha=a*.35;cx.beginPath();cx.arc(f.x,f.y,f.r*(.4+.6*k),0,7);cx.fill();cx.globalAlpha=a;cx.strokeStyle=f.c;cx.lineWidth=2;cx.stroke()}
+  else if(f.k==='orb'){cx.fillStyle='rgba(255,77,109,.5)';cx.fillRect(f.x-14*a,0,28*a,f.y);cx.strokeStyle='#ff4d6d';cx.lineWidth=3;cx.beginPath();cx.arc(f.x,f.y,1.7*T*(.3+.7*k),0,7);cx.stroke()}
+  else if(f.k==='flash'){cx.fillStyle=`rgba(${f.c},${.28*a})`;cx.fillRect(0,0,W,H)}}
+ cx.restore();
+ for(const f of G.fx){const k=f.t/f.life;
+  if(f.k==='txt'){cx.globalAlpha=1-k;cx.fillStyle=f.c;cx.font='bold 15px "Orbitron",sans-serif';cx.textAlign='center';cx.fillText(f.s,f.x,f.y-k*24)}
+  else if(f.k==='ban'){const a=Math.min(1,f.t*3,(f.life-f.t)*2);cx.globalAlpha=a;cx.fillStyle='rgba(5,6,13,.75)';cx.fillRect(0,H/2-48,W,96);
+   cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#ffe6f3';cx.shadowColor='#ff2d95';cx.shadowBlur=16;cx.font='800 34px "Orbitron",sans-serif';cx.fillText(f.a,W/2,H/2-12);
+   cx.shadowBlur=0;cx.fillStyle='#7ad7ff';cx.font='600 18px sans-serif';cx.fillText(f.b,W/2,H/2+24)}}
+ cx.globalAlpha=1;
+ if(G.arm==='orb'&&mouse){cx.strokeStyle='#ff4d6d';cx.lineWidth=2;cx.setLineDash([6,6]);cx.beginPath();cx.arc(mouse[0],mouse[1],1.7*T,0,7);cx.stroke();cx.setLineDash([])}
+ if(G.paused&&!G.over){cx.fillStyle='rgba(5,6,13,.6)';cx.fillRect(0,0,W,H);cx.fillStyle='#ffe6f3';cx.font='800 36px "Orbitron",sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('PAUSADO',W/2,H/2)}}
+
+/* ---------- interface ---------- */
+function shop(){const eo=empOk();
+ $('tdShop').innerHTML=TK.map((k,i)=>{const D=TW[k],ok=avail(k);return `<button class="td-tw" data-tw="${k}" ${ok?'':'disabled'} style="--c:${D.c}" title="${esc(D.d)}"><kbd>${i+1}</kbd><span class="td-k">${D.k}</span><b>${esc(D.n)}</b><span class="td-c">${ok?D.cost+' cr':'Mapa '+(UNL[k]+1)}</span></button>`}).join('')
+ +`<button class="td-pw" data-pw="orb" style="--c:#ff4d6d" title="Dano enorme numa área do mapa."><span class="td-k">撃</span><b>Ataque orbital</b><span class="td-c" id="tdCdOrb"></span></button>`
+ +`<button class="td-pw" data-pw="emp" ${eo?'':'disabled'} style="--c:#7ad7ff" title="Atordoa todos os inimigos."><span class="td-k">電</span><b>PEM</b><span class="td-c" id="tdCdEmp">${eo?'':'Mapa 3'}</span></button>`}
+function info(){const el=$('tdInfo');
+ if(G.over){el.innerHTML='<p class="td-tip">Partida encerrada.</p>';return}
+ if(G.place){const D=TW[G.place];el.innerHTML=`<b style="color:${D.c}">${D.k} ${esc(D.n)}</b> · ${D.cost} cr<p>${esc(D.d)}</p><p class="td-tip">Toque num espaço livre do mapa para construir. Esc ou tocar de novo na torre cancela.</p>`;return}
+ const tw=G.sel;if(!tw){el.innerHTML='<p class="td-tip">Escolha uma torre abaixo e toque num espaço livre do mapa. Toque numa torre construída para melhorar, especializar, vender ou mudar o alvo. Atalhos: 1 a 6 escolhem torres, Espaço chama a onda, P pausa.</p>';return}
+ const D=TW[tw.t],s=st(tw);
+ const stats=tw.t==='miner'?`Renda: <b>${s.inc} cr</b> por onda${s.buff?` · +${s.buff*100}% de dano nas torres vizinhas`:''}`
+  :`Dano <b>${Math.round(s.dm)}</b> · Alcance <b>${s.r}</b> · ${tw.t==='cryo'?`Lentidão <b>${Math.round(s.slow*100)}%</b>`:`Cadência <b>${(1/s.f).toFixed(1)}/s</b>`}${s.ch?` · Saltos <b>${s.ch}</b>`:''}${tw.bf>1?` · Bônus <b>+${Math.round((tw.bf-1)*100)}%</b>`:''}`;
+ let up;
+ if(tw.lv<2)up=`<button class="btn-neon" data-act="up" data-cost="${D.up[tw.lv]}">Melhorar para nível ${tw.lv+2} · ${D.up[tw.lv]} cr</button>`;
+ else if(tw.sp<0)up=`<p class="td-tip">Escolha uma especialização:</p><div class="td-spec">${D.sp.map((p,i)=>`<button class="td-spb" data-act="sp${i}" data-cost="${p.cost}"><b>${esc(p.n)}</b><span>${esc(p.d)}</span><em>${p.cost} cr</em></button>`).join('')}</div>`;
+ else up=`<p class="td-tip">Especialização: <b>${esc(D.sp[tw.sp].n)}</b> (nível máximo).</p>`;
+ const md=tw.t==='miner'||tw.t==='cryo'?'':`<div class="td-modes"><span>Alvo:</span>${MODES.map(([k,l])=>`<button class="btn-ghost" data-mode="${k}" aria-pressed="${tw.mode===k}">${l}</button>`).join('')}</div>`;
+ el.innerHTML=`<b style="color:${D.c}">${D.k} ${esc(D.n)}</b> · Nível ${tw.lv+1}${tw.sp>=0?' ★':''}<p>${stats}</p>${md}${up} <button class="btn-ghost" data-act="sell">Vender · ${Math.round(tw.spent*.7)} cr</button>`;
+ ui()}
+function ui(){if(!G)return;$('tdCr').textContent=Math.floor(G.cr);$('tdLv').textContent=G.lv;$('tdWv').textContent=`${G.wave}/${G.W===Infinity?'∞':G.W}`;
+ const nb=$('tdNext');nb.disabled=G.over||G.q.length>0||G.wave>=G.W;nb.textContent=G.wave===0?'Iniciar onda 1':G.en.length?'Chamar próxima (+bônus)':'Próxima onda';
+ $('tdAuto').setAttribute('aria-pressed',G.auto);$('tdSpd').textContent='Velocidade '+G.spd+'x';$('tdPause').textContent=G.paused?'Continuar':'Pausar';
+ $('tdShop').querySelectorAll('[data-tw]').forEach(b=>{const k=b.dataset.tw;b.classList.toggle('poor',G.cr<TW[k].cost);b.classList.toggle('on',G.place===k)});
+ const o=$('tdCdOrb');if(o)o.textContent=G.cd.orb>0?Math.ceil(G.cd.orb)+' s':G.arm==='orb'?'Toque no mapa':'Pronto';
+ $('tdShop').querySelector('[data-pw=orb]')?.classList.toggle('on',G.arm==='orb');
+ const m=$('tdCdEmp');if(m&&empOk())m.textContent=G.cd.emp>0?Math.ceil(G.cd.emp)+' s':'Pronto';
+ $('tdInfo').querySelectorAll('[data-cost]').forEach(b=>b.disabled=G.cr<+b.dataset.cost)}
+function prev(c,i){const g=c.getContext('2d'),s=10;g.fillStyle='#0a0b14';g.fillRect(0,0,160,90);g.strokeStyle='rgba(122,215,255,.1)';
+ for(let q=0;q<=16;q++){g.beginPath();g.moveTo(q*s,0);g.lineTo(q*s,90);g.stroke()}for(let r=0;r<=9;r++){g.beginPath();g.moveTo(0,r*s);g.lineTo(160,r*s);g.stroke()}
+ g.strokeStyle='#ff2d95';g.lineWidth=5;g.lineJoin='round';g.shadowColor='#ff2d95';g.shadowBlur=8;
+ MAPS[i].p.forEach(pl=>{g.beginPath();pl.forEach(([q,r],k)=>{const x=(q+.5)*s,y=(r+.5)*s;k?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()})}
+function showMenu(){pause();$('tdGame').hidden=true;const b=$('tdMenuBox');b.hidden=false;const inf=menu.mode==='inf';
+ b.innerHTML=`<div class="td-mh"><h3>Neon Defense</h3><p>Defenda o núcleo de dados de Neo-Tóquio contra ondas de drones, motos hacker, mechas blindados e chefes corporativos.</p></div>
+ <div class="td-opt"><span>Modo</span>${[['camp','Campanha'],['inf','Infinito']].map(([k,l])=>`<button class="btn-ghost" data-mode="${k}" aria-pressed="${menu.mode===k}">${l}</button>`).join('')}</div>
+ <div class="td-opt"><span>Dificuldade</span>${Object.entries(DF).map(([k,d])=>`<button class="btn-ghost" data-diff="${k}" aria-pressed="${menu.diff===k}">${d.n}</button>`).join('')}</div>
+ <p class="td-tip">${inf?'Infinito: ondas sem fim e um chefe a cada 10 ondas. Vale o recorde de ondas em cada mapa liberado.':'Campanha: vença um mapa para liberar o próximo. Estrelas pelas vidas que sobrarem.'} ${menu.diff==='easy'?'Fácil: mais créditos e 25 vidas.':menu.diff==='hard'?'Difícil: inimigos 30% mais fortes e só 12 vidas.':'Normal: 320 créditos e 20 vidas.'}</p>
+ <div class="td-maps">${MAPS.map((m,i)=>{const lock=i>=sv.u,s=sv.s[i]||0;return `<button class="td-map" data-lvl="${i}" ${lock?'disabled':''}><canvas width="160" height="90" data-prev="${i}"></canvas><b>${i+1}. ${esc(m.n)}</b><span>${inf?`Recorde: ${sv.r[i]||0} ondas`:`${m.w} ondas${m.p.length>1?' · 2 entradas':''}`}</span><span class="td-st">${lock?'Bloqueado':'★'.repeat(s)+'☆'.repeat(3-s)}</span></button>`}).join('')}</div>`;
+ b.querySelectorAll('canvas[data-prev]').forEach(c=>prev(c,+c.dataset.prev))}
+function resume(){if(!G||G.over)return;run=true;G.paused=false;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);ui()}
+function pause(){if(!run)return;run=false;cancelAnimationFrame(raf);if(G&&!G.over){G.paused=true;ui();draw()}}
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!G.paused&&!G.over){let s=dt*G.spd;while(s>0&&!G.over){const h=Math.min(.034,s);step(h);s-=h}}
+ if(G.over)return;draw();uiT-=dt;if(uiT<=0){ui();uiT=.15}if(run)raf=requestAnimationFrame(loop)}
+
+/* ---------- eventos ---------- */
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+cv.addEventListener('pointermove',e=>{mouse=pos(e);if(G&&!run)draw()});
+cv.addEventListener('pointerleave',()=>{mouse=null;if(G&&!run)draw()});
+cv.addEventListener('pointerdown',e=>{if(!G||G.over)return;const[x,y]=pos(e);mouse=[x,y];const q=Math.floor(x/T),r=Math.floor(y/T);
+ if(G.arm==='orb'){orbital(x,y);if(!run)draw();return}
+ if(G.place){const k=G.place;if(canBuild(q,r)&&G.cr>=TW[k].cost){build(k,q,r);if(G.cr<TW[k].cost||e.pointerType!=='mouse')G.place=null;info();ui();if(!run)draw();return}G.place=null}
+ G.sel=G.tw.find(t=>t.q===q&&t.r===r)||null;info();if(!run)draw()});
+$('tdShop').onclick=e=>{const b=e.target.closest('button');if(!b||!G||G.over)return;
+ if(b.dataset.tw){const k=b.dataset.tw;G.place=G.place===k?null:k;G.sel=null;G.arm=null}
+ else if(b.dataset.pw==='orb'){if(G.cd.orb<=0){G.arm=G.arm==='orb'?null:'orb';G.place=null}}
+ else if(b.dataset.pw==='emp')emp();
+ info();ui();if(!run)draw()};
+$('tdInfo').onclick=e=>{const b=e.target.closest('button');if(!b||!G||G.over||!G.sel)return;const tw=G.sel,D=TW[tw.t],a=b.dataset.act;
+ if(b.dataset.mode)tw.mode=b.dataset.mode;
+ else if(a==='up'){const c=D.up[tw.lv];if(G.cr<c)return;G.cr-=c;tw.spent+=c;tw.lv++}
+ else if(a&&a.startsWith('sp')){const i=+a[2],c=D.sp[i].cost;if(G.cr<c)return;G.cr-=c;tw.spent+=c;tw.sp=i}
+ else if(a==='sell'){G.cr+=Math.round(tw.spent*.7);G.tw=G.tw.filter(x=>x!==tw);G.sel=null}
+ if(a==='up'||(a&&a.startsWith('sp')))G.fx.push({k:'ring',x:tw.cx,y:tw.cy,r:40,c:D.c,t:0,life:.5});
+ buffs();info();if(!run)draw()};
+$('tdNext').onclick=()=>{nextWave();if(G&&G.paused)resume()};
+$('tdAuto').onclick=()=>{if(!G)return;G.auto=!G.auto;if(G.auto&&!G.open&&G.wave>0&&!G.q.length)G.autoT=1;ui()};
+$('tdSpd').onclick=()=>{if(!G)return;G.spd=G.spd%3+1;ui()};
+$('tdPause').onclick=()=>{if(!G||G.over)return;if(G.paused)resume();else pause()};
+$('tdBack').onclick=showMenu;
+$('tdRes').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;if(r==='next'){menu.mode='camp';start(G.lvl+1)}else if(r==='again')start(G.lvl);else showMenu()};
+$('tdMenuBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.mode){menu.mode=b.dataset.mode;showMenu()}else if(b.dataset.diff){menu.diff=b.dataset.diff;showMenu()}else if(b.dataset.lvl)start(+b.dataset.lvl)};
+addEventListener('keydown',e=>{if($('mg-td').hidden||!G||G.over||$('tdGame').hidden)return;if(e.target.closest&&e.target.closest('input,select,textarea'))return;
+ const n=+e.key;if(n>=1&&n<=TK.length){const b=$('tdShop').querySelector(`[data-tw="${TK[n-1]}"]`);if(b&&!b.disabled)b.click();return}
+ if(e.key==='Escape'){G.place=null;G.arm=null;G.sel=null;info();ui();if(!run)draw()}
+ else if(e.code==='Space'){e.preventDefault();$('tdNext').click()}
+ else if(e.key==='p'||e.key==='P')$('tdPause').click()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+showMenu();
+return{pause};
+})();
+
 function openGame(g,scroll){const card=mgT.querySelector(`[data-g="${g}"]`);if(!card)return;
  mgT.querySelectorAll('.gc-card[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===card));
- ['duel','run','mem'].forEach(k=>$('mg-'+k).hidden=k!==g);if(g!=='run')rn.pause();$('mgHint').hidden=true;
+ ['td','duel','run','mem'].forEach(k=>$('mg-'+k).hidden=k!==g);if(g!=='run')rn.pause();if(g!=='td')td.pause();$('mgHint').hidden=true;
  if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);
  if(scroll)$('mg-'+g).scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}
 mgT.onclick=e=>{const b=e.target.closest('.gc-card[data-g]');if(b)openGame(b.dataset.g,true)};
