@@ -121,6 +121,38 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
 .gd-watch{margin-top:8px;font-size:.8rem;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .gd-watch a{border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:3px 10px;text-decoration:none}
 .gd-watch a:hover,.gd-watch a:focus-visible{background:var(--acc);color:#fff}
+/* ===== mini games (prefixo mg-, qz-, rn-, mm-) ===== */
+#jogos[hidden]{display:none}
+.mg-panel[hidden]{display:none}
+.mg-bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 14px;color:var(--mut);font-size:.92rem}
+.mg-bar b{color:var(--acc);font-size:1.05rem}
+.mg-bar select{background:#11161f;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:16px/1.2 inherit;margin-left:6px}
+.mg-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 0 30px rgba(255,45,149,.08)}
+.qz-q{font-size:1.08rem;line-height:1.6;margin:0 0 16px}
+.qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.qz-opt{min-height:48px;text-align:left;background:#11161f;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 14px;font:600 .95rem/1.3 inherit;cursor:pointer}
+.qz-opt:hover:not(:disabled),.qz-opt:focus-visible{border-color:var(--acc2);box-shadow:0 0 12px rgba(122,215,255,.35);outline:none}
+.qz-opt.ok{border-color:#3ddc97;background:rgba(61,220,151,.14)}
+.qz-opt.bad{border-color:#ff4d6d;background:rgba(255,77,109,.14)}
+.qz-opt:disabled{cursor:default}
+.qz-fb{min-height:1.5em;margin:14px 0 10px;font-weight:600}
+.rn-wrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 24px rgba(255,45,149,.18)}
+#rnCv{display:block;width:100%;height:auto;aspect-ratio:8/3;touch-action:manipulation;background:#05060d;outline:none}
+.rn-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(5,6,13,.72);text-align:center;padding:16px}
+.rn-over[hidden]{display:none}
+.rn-over p{margin:0;max-width:46ch;font-weight:600}
+.mm-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px}
+.mm-card{aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;perspective:700px;border-radius:12px}
+.mm-in{position:relative;display:block;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.mm-card.on .mm-in{transform:rotateY(180deg)}
+.mm-f,.mm-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mm-f{background:linear-gradient(135deg,#1b2230,#11161f);border:1px solid var(--line);color:var(--acc);font:800 1.6rem "Orbitron",sans-serif;text-shadow:0 0 10px var(--acc)}
+.mm-b{transform:rotateY(180deg);background:#140a1c;border:1px solid var(--acc);box-shadow:inset 0 0 18px rgba(255,45,149,.25)}
+.mm-b b{font-size:clamp(1.6rem,6vw,2.4rem);color:#ffe6f3;text-shadow:0 0 6px var(--acc),0 0 16px var(--acc);font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
+.mm-b small{color:var(--acc2);font-size:.78rem;margin-top:4px}
+.mm-card.ok .mm-b{border-color:var(--acc2);box-shadow:0 0 18px rgba(122,215,255,.45)}
+.mm-card:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.mm-msg{min-height:1.5em;font-weight:600;color:var(--acc2)}
 @media(max-width:480px){.gd-n{width:1.4em;font-size:1.1rem}.gd-item{gap:10px}}
 .cal-item:hover{transform:translateY(-4px);border-color:var(--acc)}
 .cal-date{flex:0 0 62px;text-align:center;background:#0d1119;border-radius:10px;padding:6px 4px;border:1px solid var(--line)}
@@ -253,6 +285,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
     <li><a href="#materias">Matérias</a></li>
     <li><a href="#fontes">Fontes</a></li>
     <li><button class="btn-neon gd-btn" id="guiaBtn" aria-expanded="false" aria-controls="guia">Guia de anime</button></li>
+    <li><button class="btn-neon gd-btn" id="mgBtn" aria-expanded="false" aria-controls="jogos">Mini games</button></li>
    </ul>
   </nav>
  </div>
@@ -316,6 +349,45 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
    <p class="note">Como montamos: pegamos os animes com maior nota média da comunidade do AniList em cada gênero (Shonen, Seinen e Isekai usam as tags do AniList). Entram só obras com um número mínimo de avaliações e só a primeira temporada de cada série, para não repetir a mesma franquia. Ficaram de fora os filmes-resumo e os curtas de antologia. A nota vai de 0 a 100 e é a da comunidade, não uma avaliação nossa. As descrições são resumos da redação. As capas vêm da página de cada título no AniList. Os links de "Onde assistir" são os streamings que o AniList lista para o título, mostrando só serviços que operam no Brasil (Crunchyroll, Netflix, Prime Video, Disney+ e Max). Alguns links levam à página internacional do serviço, e o catálogo brasileiro pode variar.</p>
   </div>
  </section>
+
+ <section id="jogos" hidden>
+  <div class="wrap">
+   <h2 class="sec-title">Mini <span>games</span></h2>
+   <p class="sec-sub">Três jogos rápidos no clima do Sakura Neon. Funcionam no celular e no computador.</p>
+   <div class="filters" id="mgTabs" role="group" aria-label="Escolha o jogo">
+    <button class="btn-ghost" data-g="quiz" aria-pressed="true">Quiz: adivinhe o anime</button>
+    <button class="btn-ghost" data-g="run" aria-pressed="false">Hana Neon Run</button>
+    <button class="btn-ghost" data-g="mem" aria-pressed="false">Memória neon</button>
+   </div>
+
+   <div class="mg-panel" id="mg-quiz">
+    <div class="mg-bar"><label>Gênero <select id="qzGen"></select></label><span>Pergunta <b id="qzN">1</b>/10</span><span>Pontos <b id="qzPts">0</b></span><span>Sequência <b id="qzStk">0</b></span><span>Recorde <b id="qzBest">0</b></span></div>
+    <div class="mg-card">
+     <p class="qz-q" id="qzQ"></p>
+     <div class="qz-opts" id="qzOpts"></div>
+     <p class="qz-fb" id="qzFb" aria-live="polite"></p>
+     <button class="btn-neon" id="qzNext" hidden>Próxima</button>
+    </div>
+    <p class="note">As descrições vêm do Guia de anime. O nome do anime aparece escondido como ▢▢▢. Acertos seguidos valem pontos extras.</p>
+   </div>
+
+   <div class="mg-panel" id="mg-run" hidden>
+    <div class="mg-bar"><span>Pontos <b id="rnPts">0</b></span><span>Pétalas <b id="rnPet">0</b></span><span>Recorde <b id="rnBest">0</b></span></div>
+    <div class="rn-wrap">
+     <canvas id="rnCv" width="960" height="360" tabindex="0" aria-label="Jogo Hana Neon Run"></canvas>
+     <div class="rn-over" id="rnOver"><p id="rnMsg">Ajude a Hana a atravessar Neo-Tóquio: pule as barreiras e os drones e pegue as pétalas de sakura.</p><button class="btn-neon" id="rnStart">Jogar</button></div>
+    </div>
+    <p class="note">Para pular: toque na tela, clique, aperte a barra de espaço ou a seta para cima. Dá para pular de novo no ar. Hana é uma personagem original do Sakura Neon.</p>
+   </div>
+
+   <div class="mg-panel" id="mg-mem" hidden>
+    <div class="mg-bar"><span>Jogadas <b id="mmMov">0</b></span><span>Tempo <b id="mmTime">0:00</b></span><span>Melhor <b id="mmBest">—</b></span><button class="btn-ghost" id="mmNew">Novo jogo</button></div>
+    <div class="mm-grid" id="mmGrid"></div>
+    <p class="mm-msg" id="mmMsg" aria-live="polite"></p>
+    <p class="note">Encontre os 8 pares de kanji. Cada carta mostra o significado da palavra em português.</p>
+   </div>
+  </div>
+ </section>
 </main>
 
 <footer class="site-ft" id="fontes">
@@ -328,7 +400,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
    </div>
    <nav class="ft-col" aria-label="Seções do site">
     <h3>Seções</h3>
-    <ul><li><a href="#noticias">Notícias</a></li><li><a href="#calendario">Calendário</a></li><li><a href="#promocoes">Promoções</a></li><li><a href="#aguardados">Mais aguardados</a></li><li><a href="#materias">Matérias</a></li></ul>
+    <ul><li><a href="#noticias">Notícias</a></li><li><a href="#calendario">Calendário</a></li><li><a href="#promocoes">Promoções</a></li><li><a href="#aguardados">Mais aguardados</a></li><li><a href="#materias">Matérias</a></li><li><a href="#jogos">Mini games</a></li></ul>
    </nav>
    <nav class="ft-col" aria-label="Guia por gênero">
     <h3>Guia de anime</h3>
@@ -587,6 +659,139 @@ gb.onclick=()=>{if(gs.hidden)openGd();else{gs.hidden=true;gb.setAttribute('aria-
 if(location.hash==='#guia')openGd();
 addEventListener('hashchange',()=>{if(location.hash==='#guia')openGd()});
 renderGd();
+
+/* mini games */
+{
+const $=i=>document.getElementById(i);
+const ls={get:(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mgS=$('jogos'),mgB=$('mgBtn'),mgT=$('mgTabs');
+
+/* --- Hana Neon Run --- */
+const rn=(()=>{
+ const cv=$('rnCv'),cx=cv.getContext('2d'),W=960,H=360,G=300,X=120;
+ const ov=$('rnOver'),msg=$('rnMsg'),st=$('rnStart'),ptsEl=$('rnPts'),petEl=$('rnPet'),bestEl=$('rnBest');
+ let best=ls.get('sn-rn-best',0);bestEl.textContent=best;
+ const mk=(minH,maxH,minW,maxW)=>{const a=[];let x=0;while(x<W+240){const w=minW+Math.random()*(maxW-minW);a.push({x,w,h:minH+Math.random()*(maxH-minH),s:Math.floor(Math.random()*5)});x+=w+6}return{a,len:x}};
+ const far=mk(70,180,40,90),near=mk(40,120,60,120);
+ let S=null,raf=0,last=0,run=false;
+ const reset=()=>{S={t:0,sp:6.5,pts:0,pet:0,p:{y:G,vy:0,j:0},ob:[],pe:[],nob:70,npe:90,off:0,over:false,paused:false}};
+ const jump=()=>{if(!run||!S)return;if(S.p.j<2){S.p.vy=S.p.j?-12.5:-15;S.p.j++}};
+ function start(){reset();ov.hidden=true;run=true;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);cv.focus({preventScroll:true})}
+ function pause(){if(!run)return;run=false;cancelAnimationFrame(raf);if(S&&!S.over){S.paused=true;msg.textContent='Jogo pausado.';st.textContent='Continuar';ov.hidden=false}}
+ function end(){run=false;S.over=true;const p=Math.floor(S.pts);if(p>best){best=p;ls.set('sn-rn-best',best);bestEl.textContent=best}
+  msg.textContent=`Fim da corrida! ${p} pontos e ${S.pet} pétalas.`+(p>=best&&p>0?' Novo recorde!':'');st.textContent='Jogar de novo';ov.hidden=false}
+ function loop(now){const dt=Math.min(2,(now-last)/16.667);last=now;step(dt);draw();if(run)raf=requestAnimationFrame(loop)}
+ function step(dt){
+  S.t+=dt;S.sp=Math.min(15,S.sp+0.0025*dt);S.off+=S.sp*dt;S.pts+=S.sp*0.05*dt;
+  const p=S.p;p.vy+=0.8*dt;p.y+=p.vy*dt;if(p.y>=G){p.y=G;p.vy=0;p.j=0}
+  if((S.nob-=dt)<=0){const dr=S.t>300&&Math.random()<0.35;
+   if(dr){const y=G-50-Math.random()*22;S.ob.push({x:W+20,w:36,h:22,y,d:1})}else{const h=34+Math.random()*42;S.ob.push({x:W+20,w:22+Math.random()*26,h,y:G-h,d:0})}
+   S.nob=(55+Math.random()*70)*(7/S.sp)+20}
+  if((S.npe-=dt)<=0){S.pe.push({x:W+20,y:G-40-Math.random()*130,r:Math.random()*6});S.npe=50+Math.random()*80}
+  for(const o of S.ob)o.x-=S.sp*dt;
+  for(const e of S.pe){e.x-=S.sp*dt;e.r+=0.06*dt}
+  S.ob=S.ob.filter(o=>o.x+o.w>-10);
+  const hx=X-15,hy=p.y-86,hw=32,hh=80;
+  for(const o of S.ob){if(hx<o.x+o.w-4&&hx+hw>o.x+4&&hy<o.y+o.h-3&&hy+hh>o.y+4){end();return}}
+  for(const e of S.pe){if(!e.got&&Math.abs(e.x-X)<26&&Math.abs(e.y-(p.y-48))<48){e.got=1;S.pet++;S.pts+=25}}
+  S.pe=S.pe.filter(e=>e.x>-20&&!e.got);
+  ptsEl.textContent=Math.floor(S.pts);petEl.textContent=S.pet}
+ function city(L,f,col,win){const o=((S?S.off:0)*f)%L.len;
+  for(const b of L.a){let x=b.x-o;if(x+b.w<0)x+=L.len;if(x>W)continue;cx.fillStyle=col;cx.fillRect(x,G-b.h,b.w,b.h);cx.fillStyle=win;
+   let n=b.s;for(let yy=G-b.h+10;yy<G-10;yy+=14)for(let xx=6;xx<b.w-8;xx+=12){n=(n*7+3)%11;if(n<3)cx.fillRect(x+xx,yy,4,6)}}}
+ function petal(x,y,r){cx.save();cx.translate(x,y);cx.rotate(r);cx.fillStyle='#ff8cc6';cx.shadowColor='#ff2d95';cx.shadowBlur=10;
+  for(let i=0;i<5;i++){cx.rotate(Math.PI*2/5);cx.beginPath();cx.ellipse(0,-6,3.4,6,0,0,Math.PI*2);cx.fill()}
+  cx.fillStyle='#fff3f9';cx.beginPath();cx.arc(0,0,2,0,Math.PI*2);cx.fill();cx.restore()}
+ function obst(o){cx.save();if(o.d){cx.shadowColor='#7ad7ff';cx.shadowBlur=14;cx.fillStyle='#0f2a3a';cx.beginPath();cx.ellipse(o.x+o.w/2,o.y+o.h/2,o.w/2,o.h/2,0,0,Math.PI*2);cx.fill();
+   cx.strokeStyle='#7ad7ff';cx.lineWidth=2;cx.stroke();cx.fillStyle='#ff3355';cx.beginPath();cx.arc(o.x+o.w/2,o.y+o.h/2,4,0,Math.PI*2);cx.fill();
+   cx.strokeStyle='#7ad7ff';cx.beginPath();cx.moveTo(o.x-4,o.y-3);cx.lineTo(o.x+12,o.y-3);cx.moveTo(o.x+o.w-12,o.y-3);cx.lineTo(o.x+o.w+4,o.y-3);cx.stroke()}
+  else{cx.shadowColor='#ff2d95';cx.shadowBlur=14;cx.fillStyle='#2a0f2e';cx.fillRect(o.x,o.y,o.w,o.h);cx.strokeStyle='#ff2d95';cx.lineWidth=2;cx.strokeRect(o.x,o.y,o.w,o.h);
+   cx.shadowBlur=0;cx.fillStyle='rgba(255,45,149,.55)';for(let yy=o.y+6;yy<o.y+o.h-4;yy+=12)cx.fillRect(o.x+3,yy,o.w-6,4)}
+  cx.restore()}
+ function hana(y,t,air){const s=Math.sin(t*0.35),a=air?0.55:s*0.6;cx.save();cx.translate(X,y);cx.scale(1.4,1.4);cx.lineCap="round";
+  cx.fillStyle='#ff2d95';cx.shadowColor='#ff2d95';cx.shadowBlur=10;
+  cx.beginPath();cx.moveTo(-4,-64);cx.quadraticCurveTo(-30,-62+s*4,-40,-44+s*6);cx.quadraticCurveTo(-24,-50,-4,-54);cx.fill();cx.shadowBlur=0;
+  for(const k of[a,-a]){cx.strokeStyle='#2b3550';cx.lineWidth=6;cx.beginPath();cx.moveTo(0,-22);cx.lineTo(Math.sin(k)*14,-3);cx.stroke();cx.fillStyle='#ff2d95';cx.fillRect(Math.sin(k)*14-4,-5,10,5)}
+  cx.fillStyle='#1b2230';cx.fillRect(-11,-48,22,28);cx.strokeStyle='#7ad7ff';cx.lineWidth=2;cx.beginPath();cx.moveTo(0,-47);cx.lineTo(0,-21);cx.stroke();
+  cx.strokeStyle='#1b2230';cx.lineWidth=5;cx.beginPath();cx.moveTo(1,-44);cx.lineTo(-Math.sin(a)*12+5,-30);cx.stroke();
+  cx.fillStyle='#ffd9c2';cx.beginPath();cx.arc(2,-60,11,0,Math.PI*2);cx.fill();
+  cx.fillStyle='#ff2d95';cx.beginPath();cx.arc(1,-63,12,Math.PI*1.02,Math.PI*2.02);cx.fill();
+  cx.beginPath();cx.moveTo(-11,-62);cx.lineTo(-5,-53);cx.lineTo(-1,-62);cx.lineTo(4,-54);cx.lineTo(11,-62);cx.fill();
+  cx.fillStyle='#7ad7ff';cx.shadowColor='#7ad7ff';cx.shadowBlur=12;cx.fillRect(-1,-61,15,4);cx.restore()}
+ function draw(){const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#05060d');g.addColorStop(.7,'#1a0b2e');g.addColorStop(1,'#2a0a2a');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.fillStyle='rgba(255,45,149,.16)';cx.beginPath();cx.arc(800,84,48,0,Math.PI*2);cx.fill();
+  city(far,0.2,'#10142a','rgba(122,215,255,.35)');city(near,0.5,'#171a35','rgba(255,45,149,.45)');
+  cx.fillStyle='#0b0d18';cx.fillRect(0,G,W,H-G);
+  cx.strokeStyle='rgba(122,215,255,.22)';cx.lineWidth=1;const go=(S?S.off:0)%40;
+  for(let x=-go;x<W+60;x+=40){cx.beginPath();cx.moveTo(x,G);cx.lineTo(x-60,H);cx.stroke()}
+  cx.save();cx.shadowColor='#ff2d95';cx.shadowBlur=12;cx.strokeStyle='#ff2d95';cx.lineWidth=3;cx.beginPath();cx.moveTo(0,G+1);cx.lineTo(W,G+1);cx.stroke();cx.restore();
+  if(S){for(const e of S.pe)petal(e.x,e.y,e.r);for(const o of S.ob)obst(o)}
+  hana(S?S.p.y:G,S?S.t:0,!!S&&S.p.y<G)}
+ cv.addEventListener('pointerdown',e=>{if(run){e.preventDefault();jump()}});
+ addEventListener('keydown',e=>{if(run&&(e.code==='Space'||e.code==='ArrowUp')){e.preventDefault();jump()}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ st.onclick=()=>{if(S&&S.paused&&!S.over){S.paused=false;ov.hidden=true;run=true;last=performance.now();raf=requestAnimationFrame(loop);cv.focus({preventScroll:true})}else start()};
+ draw();
+ return{pause};
+})();
+
+/* --- abrir seção e trocar de jogo --- */
+function openMg(){mgS.hidden=false;mgB.setAttribute('aria-expanded','true');mgS.scrollIntoView({behavior:reduced?'auto':'smooth'})}
+mgB.onclick=()=>{if(mgS.hidden)openMg();else{mgS.hidden=true;mgB.setAttribute('aria-expanded','false');rn.pause()}};
+if(location.hash==='#jogos')openMg();
+addEventListener('hashchange',()=>{if(location.hash==='#jogos')openMg()});
+document.querySelectorAll('a[href="#jogos"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openMg()}));
+mgT.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;
+ mgT.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ ['quiz','run','mem'].forEach(k=>$('mg-'+k).hidden=k!==g);if(g!=='run')rn.pause()};
+
+/* --- Quiz --- */
+const qz={n:0,pts:0,stk:0,cur:null,ans:false,used:new Set()};
+const qg=$('qzGen');
+qg.innerHTML='<option value="*">Todos os gêneros</option>'+Object.keys(GUIDE).map(k=>`<option value="${k}">${GD_L[k]||k}</option>`).join('');
+const pool=()=>{const rows=qg.value==='*'?Object.values(GUIDE).flat():GUIDE[qg.value];const m=new Map();rows.forEach(r=>{if(!m.has(r[0]))m.set(r[0],r)});return[...m.values()]};
+const mask=(d,t)=>{let o=d;t.split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>=3).forEach(w=>{o=o.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'▢▢▢')});return o};
+function qzUpd(){$('qzPts').textContent=qz.pts;$('qzStk').textContent=qz.stk;$('qzBest').textContent=ls.get('sn-qz-best',0)}
+function qzAsk(){const p=pool();let c,tr=0;do{c=rnd(p);tr++}while(qz.used.has(c[0])&&tr<60);qz.used.add(c[0]);
+ const seen=new Set([c[1]]),opts=[c];for(const r of shuf(p.slice())){if(opts.length>=4)break;if(!seen.has(r[1])){seen.add(r[1]);opts.push(r)}}
+ qz.cur=c;qz.ans=false;$('qzN').textContent=qz.n+1;$('qzQ').textContent=mask(c[6],c[1]);
+ $('qzOpts').innerHTML=shuf(opts).map(o=>`<button class="qz-opt" data-id="${o[0]}">${esc(o[1])}</button>`).join('');
+ $('qzFb').textContent='';$('qzNext').hidden=true}
+function qzReset(){qz.n=0;qz.pts=0;qz.stk=0;qz.used=new Set();qzUpd();qzAsk()}
+$('qzOpts').onclick=e=>{const b=e.target.closest('.qz-opt');if(!b||qz.ans)return;qz.ans=true;
+ const ok=+b.dataset.id===qz.cur[0];
+ $('qzOpts').querySelectorAll('.qz-opt').forEach(x=>{x.disabled=true;if(+x.dataset.id===qz.cur[0])x.classList.add('ok')});
+ let fb;if(ok){qz.stk++;const g=10+(qz.stk-1)*2;qz.pts+=g;fb=`Acertou! +${g} pontos.`}else{b.classList.add('bad');qz.stk=0;fb=`Não foi dessa vez: era ${qz.cur[1]}.`}
+ qz.n++;const nx=$('qzNext');
+ if(qz.n>=10){const bst=ls.get('sn-qz-best',0);if(qz.pts>bst)ls.set('sn-qz-best',qz.pts);fb+=` Fim da rodada: ${qz.pts} pontos${qz.pts>bst?' (novo recorde!)':''}.`;nx.textContent='Jogar de novo'}else nx.textContent='Próxima';
+ $('qzFb').textContent=fb;qzUpd();nx.hidden=false;nx.focus({preventScroll:true})};
+$('qzNext').onclick=()=>{if(qz.n>=10)qzReset();else qzAsk()};
+qg.onchange=qzReset;
+qzReset();
+
+/* --- Memória neon --- */
+const MM=[['桜','sakura'],['刀','katana'],['狐','raposa'],['月','lua'],['鬼','oni'],['龍','dragão'],['星','estrela'],['夢','sonho']];
+const grid=$('mmGrid');let mm={};
+const mmFmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function mmBest(){const b=ls.get('sn-mm-best',null);$('mmBest').textContent=b?`${b.mov} jogadas, ${mmFmt(b.sec)}`:'—'}
+function mmNew(){clearInterval(mm.tm);mm={open:[],lock:false,mov:0,ok:0,t0:0,tm:0};
+ grid.innerHTML=shuf([...MM,...MM]).map(([k,l])=>`<button class="mm-card" data-k="${k}" data-l="${l}" aria-label="Carta virada"><span class="mm-in"><span class="mm-f" aria-hidden="true">?</span><span class="mm-b" aria-hidden="true"><b>${k}</b><small>${l}</small></span></span></button>`).join('');
+ $('mmMov').textContent=0;$('mmTime').textContent='0:00';$('mmMsg').textContent='';mmBest()}
+const face=(c,up)=>{c.classList.toggle('on',up);c.setAttribute('aria-label',up?`${c.dataset.k}, ${c.dataset.l}`:'Carta virada')};
+grid.onclick=e=>{const c=e.target.closest('.mm-card');if(!c||mm.lock||c.classList.contains('on'))return;
+ if(!mm.t0){mm.t0=Date.now();mm.tm=setInterval(()=>{$('mmTime').textContent=mmFmt(Math.floor((Date.now()-mm.t0)/1000))},1000)}
+ face(c,true);mm.open.push(c);if(mm.open.length<2)return;
+ mm.mov++;$('mmMov').textContent=mm.mov;const[a,b]=mm.open;mm.open=[];
+ if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');mm.ok++;
+  if(mm.ok===MM.length){clearInterval(mm.tm);const sec=Math.floor((Date.now()-mm.t0)/1000),bst=ls.get('sn-mm-best',null);
+   const rec=!bst||mm.mov<bst.mov||(mm.mov===bst.mov&&sec<bst.sec);if(rec)ls.set('sn-mm-best',{mov:mm.mov,sec});
+   $('mmMsg').textContent=`Você encontrou todos os pares em ${mm.mov} jogadas e ${mmFmt(sec)}!`+(rec?' Novo recorde!':'');mmBest()}}
+ else{mm.lock=true;setTimeout(()=>{face(a,false);face(b,false);mm.lock=false},800)}};
+$('mmNew').onclick=mmNew;
+mmNew();
+}
 
 /* fontes */
 document.getElementById('sources').innerHTML=SOURCES.map(([l,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join('');
