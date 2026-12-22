@@ -121,21 +121,13 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
 .gd-watch{margin-top:8px;font-size:.8rem;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .gd-watch a{border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:3px 10px;text-decoration:none}
 .gd-watch a:hover,.gd-watch a:focus-visible{background:var(--acc);color:#fff}
-/* ===== mini games (prefixo mg-, qz-, rn-, mm-) ===== */
+/* ===== mini games (prefixo mg-, rn-, mm-) ===== */
 #jogos[hidden]{display:none}
 .mg-panel[hidden]{display:none}
 .mg-bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 14px;color:var(--mut);font-size:.92rem}
 .mg-bar b{color:var(--acc);font-size:1.05rem}
 .mg-bar select{background:#11161f;color:var(--txt);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font:16px/1.2 inherit;margin-left:6px}
 .mg-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 0 30px rgba(255,45,149,.08)}
-.qz-q{font-size:1.08rem;line-height:1.6;margin:0 0 16px}
-.qz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
-.qz-opt{min-height:48px;text-align:left;background:#11161f;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:10px 14px;font:600 .95rem/1.3 inherit;cursor:pointer}
-.qz-opt:hover:not(:disabled),.qz-opt:focus-visible{border-color:var(--acc2);box-shadow:0 0 12px rgba(122,215,255,.35);outline:none}
-.qz-opt.ok{border-color:#3ddc97;background:rgba(61,220,151,.14)}
-.qz-opt.bad{border-color:#ff4d6d;background:rgba(255,77,109,.14)}
-.qz-opt:disabled{cursor:default}
-.qz-fb{min-height:1.5em;margin:14px 0 10px;font-weight:600}
 .rn-wrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 24px rgba(255,45,149,.18)}
 #rnCv{display:block;width:100%;height:auto;aspect-ratio:8/3;touch-action:manipulation;background:#05060d;outline:none}
 .rn-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(5,6,13,.72);text-align:center;padding:16px}
@@ -353,25 +345,14 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
  <section id="jogos" hidden>
   <div class="wrap">
    <h2 class="sec-title">Mini <span>games</span></h2>
-   <p class="sec-sub">Três jogos rápidos no clima do Sakura Neon. Funcionam no celular e no computador.</p>
+   <p class="sec-sub">Dois jogos rápidos no clima do Sakura Neon. Funcionam no celular e no computador.</p>
    <div class="filters" id="mgTabs" role="group" aria-label="Escolha o jogo">
-    <button class="btn-ghost" data-g="quiz" aria-pressed="true">Quiz: adivinhe o anime</button>
-    <button class="btn-ghost" data-g="run" aria-pressed="false">Hana Neon Run</button>
+    <button class="btn-ghost" data-g="run" aria-pressed="true">Hana Neon Run</button>
     <button class="btn-ghost" data-g="mem" aria-pressed="false">Memória neon</button>
    </div>
 
-   <div class="mg-panel" id="mg-quiz">
-    <div class="mg-bar"><label>Gênero <select id="qzGen"></select></label><span>Pergunta <b id="qzN">1</b>/10</span><span>Pontos <b id="qzPts">0</b></span><span>Sequência <b id="qzStk">0</b></span><span>Recorde <b id="qzBest">0</b></span></div>
-    <div class="mg-card">
-     <p class="qz-q" id="qzQ"></p>
-     <div class="qz-opts" id="qzOpts"></div>
-     <p class="qz-fb" id="qzFb" aria-live="polite"></p>
-     <button class="btn-neon" id="qzNext" hidden>Próxima</button>
-    </div>
-    <p class="note">As descrições vêm do Guia de anime. O nome do anime aparece escondido como ▢▢▢. Acertos seguidos valem pontos extras.</p>
-   </div>
 
-   <div class="mg-panel" id="mg-run" hidden>
+   <div class="mg-panel" id="mg-run">
     <div class="mg-bar"><span>Pontos <b id="rnPts">0</b></span><span>Pétalas <b id="rnPet">0</b></span><span>Recorde <b id="rnBest">0</b></span></div>
     <div class="rn-wrap">
      <canvas id="rnCv" width="960" height="360" tabindex="0" aria-label="Jogo Hana Neon Run"></canvas>
@@ -745,31 +726,8 @@ addEventListener('hashchange',()=>{if(location.hash==='#jogos')openMg()});
 document.querySelectorAll('a[href="#jogos"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openMg()}));
 mgT.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;
  mgT.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- ['quiz','run','mem'].forEach(k=>$('mg-'+k).hidden=k!==g);if(g!=='run')rn.pause()};
+ ['run','mem'].forEach(k=>$('mg-'+k).hidden=k!==g);if(g!=='run')rn.pause()};
 
-/* --- Quiz --- */
-const qz={n:0,pts:0,stk:0,cur:null,ans:false,used:new Set()};
-const qg=$('qzGen');
-qg.innerHTML='<option value="*">Todos os gêneros</option>'+Object.keys(GUIDE).map(k=>`<option value="${k}">${GD_L[k]||k}</option>`).join('');
-const pool=()=>{const rows=qg.value==='*'?Object.values(GUIDE).flat():GUIDE[qg.value];const m=new Map();rows.forEach(r=>{if(!m.has(r[0]))m.set(r[0],r)});return[...m.values()]};
-const mask=(d,t)=>{let o=d;t.split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>=3).forEach(w=>{o=o.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),'▢▢▢')});return o};
-function qzUpd(){$('qzPts').textContent=qz.pts;$('qzStk').textContent=qz.stk;$('qzBest').textContent=ls.get('sn-qz-best',0)}
-function qzAsk(){const p=pool();let c,tr=0;do{c=rnd(p);tr++}while(qz.used.has(c[0])&&tr<60);qz.used.add(c[0]);
- const seen=new Set([c[1]]),opts=[c];for(const r of shuf(p.slice())){if(opts.length>=4)break;if(!seen.has(r[1])){seen.add(r[1]);opts.push(r)}}
- qz.cur=c;qz.ans=false;$('qzN').textContent=qz.n+1;$('qzQ').textContent=mask(c[6],c[1]);
- $('qzOpts').innerHTML=shuf(opts).map(o=>`<button class="qz-opt" data-id="${o[0]}">${esc(o[1])}</button>`).join('');
- $('qzFb').textContent='';$('qzNext').hidden=true}
-function qzReset(){qz.n=0;qz.pts=0;qz.stk=0;qz.used=new Set();qzUpd();qzAsk()}
-$('qzOpts').onclick=e=>{const b=e.target.closest('.qz-opt');if(!b||qz.ans)return;qz.ans=true;
- const ok=+b.dataset.id===qz.cur[0];
- $('qzOpts').querySelectorAll('.qz-opt').forEach(x=>{x.disabled=true;if(+x.dataset.id===qz.cur[0])x.classList.add('ok')});
- let fb;if(ok){qz.stk++;const g=10+(qz.stk-1)*2;qz.pts+=g;fb=`Acertou! +${g} pontos.`}else{b.classList.add('bad');qz.stk=0;fb=`Não foi dessa vez: era ${qz.cur[1]}.`}
- qz.n++;const nx=$('qzNext');
- if(qz.n>=10){const bst=ls.get('sn-qz-best',0);if(qz.pts>bst)ls.set('sn-qz-best',qz.pts);fb+=` Fim da rodada: ${qz.pts} pontos${qz.pts>bst?' (novo recorde!)':''}.`;nx.textContent='Jogar de novo'}else nx.textContent='Próxima';
- $('qzFb').textContent=fb;qzUpd();nx.hidden=false;nx.focus({preventScroll:true})};
-$('qzNext').onclick=()=>{if(qz.n>=10)qzReset();else qzAsk()};
-qg.onchange=qzReset;
-qzReset();
 
 /* --- Memória neon --- */
 const MM=[['桜','sakura'],['刀','katana'],['狐','raposa'],['月','lua'],['鬼','oni'],['龍','dragão'],['星','estrela'],['夢','sonho']];
