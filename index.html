@@ -121,7 +121,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
 .gd-watch{margin-top:8px;font-size:.8rem;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .gd-watch a{border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:3px 10px;text-decoration:none}
 .gd-watch a:hover,.gd-watch a:focus-visible{background:var(--acc);color:#fff}
-/* ===== mini games (prefixo mg-, rn-, mm-) ===== */
+/* ===== mini games (prefixo mg-, rn-, mm-, dl-, dc-) ===== */
 #jogos[hidden]{display:none}
 .mg-panel[hidden]{display:none}
 .mg-bar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 14px;color:var(--mut);font-size:.92rem}
@@ -145,6 +145,39 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
 .mm-card.ok .mm-b{border-color:var(--acc2);box-shadow:0 0 18px rgba(122,215,255,.45)}
 .mm-card:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
 .mm-msg{min-height:1.5em;font-weight:600;color:var(--acc2)}
+.dl-board{background:radial-gradient(ellipse at center,#1a0b2e,#07080c 72%);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px;box-shadow:0 0 24px rgba(255,45,149,.12)}
+.dl-info{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:.9rem;color:var(--mut)}
+.dl-info>b{color:var(--txt);font-family:"Orbitron",sans-serif;font-size:.85rem;letter-spacing:.04em}
+.dl-info span b{color:var(--acc)}
+.dl-zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:300px;margin:4px auto}
+.dl-z{aspect-ratio:3/4;border:1px dashed rgba(122,215,255,.3);border-radius:10px;display:flex}
+.dl-mid{text-align:center;min-height:4.4em;font-size:.86rem;color:var(--mut);display:flex;flex-direction:column;justify-content:center;border-block:1px solid rgba(255,45,149,.25);padding:6px 0}
+.dl-mid span{display:block}.dl-mid span:first-child{color:#ffe6f3;font-weight:600}
+.dc{display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:100%;height:100%;padding:6px 4px;border-radius:10px;background:linear-gradient(160deg,#1b2230,#0d1119);border:1px solid var(--acc);box-shadow:0 0 10px rgba(255,45,149,.3);text-align:center;color:var(--txt);transition:transform .2s}
+.dc-S{border-color:var(--acc2);box-shadow:0 0 10px rgba(122,215,255,.3)}
+.dc-k{font-size:clamp(1.3rem,5vw,2rem);line-height:1.1;font-family:"Yu Mincho","Hiragino Mincho ProN",serif;color:#ffe6f3;text-shadow:0 0 8px var(--acc)}
+.dc-S .dc-k{text-shadow:0 0 8px var(--acc2)}
+.dc-n{font-size:.68rem;line-height:1.15}
+.dc-s{font:700 .62rem/1.2 "Orbitron",sans-serif;color:var(--acc)}
+.dc-s i{font-style:normal;color:#3ddc97}
+.dc-x{font-size:.6rem;color:var(--mut);line-height:1.2}
+.dl-fc{position:relative;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;color:inherit}
+.dl-fc:disabled{cursor:default}
+.dl-fc.def .dc{transform:rotate(90deg) scale(.74)}
+.dl-fc.sel .dc{outline:3px solid var(--acc2);box-shadow:0 0 18px var(--acc2)}
+.dl-fc.tgt:not(:disabled) .dc{outline:2px dashed #ff4d6d;animation:dl-pulse 1s ease-in-out infinite}
+@keyframes dl-pulse{50%{box-shadow:0 0 18px #ff4d6d}}
+.dl-pos{position:absolute;top:-8px;right:-4px;font:700 .58rem "Orbitron",sans-serif;background:#07080c;border:1px solid var(--line);border-radius:999px;padding:1px 6px;color:var(--acc2)}
+.dl-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 4px;min-height:44px}
+.dl-wait{color:var(--mut);font-size:.9rem}
+.dl-wins{margin-left:auto;color:var(--mut);font-size:.85rem}
+.dl-hand{display:flex;gap:8px;overflow-x:auto;padding:12px 2px}
+.dl-hc{flex:0 0 92px;height:128px;padding:0;border:0;background:none;cursor:pointer;border-radius:10px;color:inherit;transition:transform .15s}
+.dl-hc:hover:not(:disabled),.dl-hc.sel{transform:translateY(-8px)}
+.dl-hc.sel .dc{outline:3px solid var(--acc2)}
+.dl-hc:disabled{opacity:.55;cursor:default}
+.dl-help p{margin:6px 0}
+.dl-help summary{cursor:pointer;color:var(--txt);font-weight:600}
 @media(max-width:480px){.gd-n{width:1.4em;font-size:1.1rem}.gd-item{gap:10px}}
 .cal-item:hover{transform:translateY(-4px);border-color:var(--acc)}
 .cal-date{flex:0 0 62px;text-align:center;background:#0d1119;border-radius:10px;padding:6px 4px;border:1px solid var(--line)}
@@ -345,14 +378,33 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
  <section id="jogos" hidden>
   <div class="wrap">
    <h2 class="sec-title">Mini <span>games</span></h2>
-   <p class="sec-sub">Dois jogos rápidos no clima do Sakura Neon. Funcionam no celular e no computador.</p>
+   <p class="sec-sub">Três jogos rápidos no clima do Sakura Neon. Funcionam no celular e no computador.</p>
    <div class="filters" id="mgTabs" role="group" aria-label="Escolha o jogo">
-    <button class="btn-ghost" data-g="run" aria-pressed="true">Hana Neon Run</button>
+    <button class="btn-ghost" data-g="duel" aria-pressed="true">Duelo Neon</button>
+    <button class="btn-ghost" data-g="run" aria-pressed="false">Hana Neon Run</button>
     <button class="btn-ghost" data-g="mem" aria-pressed="false">Memória neon</button>
    </div>
 
 
-   <div class="mg-panel" id="mg-run">
+   <div class="mg-panel" id="mg-duel">
+    <div class="dl-board">
+     <div class="dl-info"><b>Rival: IA Neon</b><span>PV <b id="dlAiLp">4000</b></span><span>Mão <b id="dlAiHand">5</b></span><span>Deck <b id="dlAiDeck">15</b></span></div>
+     <div class="dl-zones" id="dlAiF"></div>
+     <div class="dl-mid" id="dlLog" aria-live="polite"></div>
+     <div class="dl-zones" id="dlMyF"></div>
+     <div class="dl-info"><b>Você</b><span>PV <b id="dlMyLp">4000</b></span><span>Deck <b id="dlMyDeck">15</b></span></div>
+    </div>
+    <div class="dl-actions" id="dlAct"></div>
+    <div class="dl-hand" id="dlHand" aria-label="Sua mão"></div>
+    <details class="note dl-help"><summary>Como jogar</summary>
+     <p>Cada duelista começa com 4000 PV (pontos de vida) e 5 cartas. Zere os PV do rival para vencer.</p>
+     <p><b>Seu turno:</b> você compra uma carta, pode invocar 1 monstro (em ataque ou em defesa) e usar quantas cartas mágicas quiser. Monstros com ATK 2000 ou mais exigem o sacrifício de um monstro seu em campo; o mais fraco é sacrificado.</p>
+     <p><b>Batalha:</b> toque num monstro seu em ataque e depois num monstro do rival. ATK maior destrói o outro e a diferença vira dano. Contra um monstro em defesa, compare seu ATK com a DEF dele: se for menor, você leva a diferença. Se o rival não tiver monstros, ataque direto. Ninguém ataca no primeiro turno do duelo.</p>
+     <p><b>Mágicas:</b> Pulso de Cura (+1000 PV), Raio Neon (destrói o monstro mais forte do rival), Sobrecarga (+600 ATK no seu monstro mais forte em ataque) e Hack Rápido (compra 2 cartas). Cartas e personagens são originais do Sakura Neon.</p>
+    </details>
+   </div>
+
+   <div class="mg-panel" id="mg-run" hidden>
     <div class="mg-bar"><span>Pontos <b id="rnPts">0</b></span><span>Pétalas <b id="rnPet">0</b></span><span>Recorde <b id="rnBest">0</b></span></div>
     <div class="rn-wrap">
      <canvas id="rnCv" width="960" height="360" tabindex="0" aria-label="Jogo Hana Neon Run"></canvas>
@@ -726,7 +778,7 @@ addEventListener('hashchange',()=>{if(location.hash==='#jogos')openMg()});
 document.querySelectorAll('a[href="#jogos"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openMg()}));
 mgT.onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset.g;
  mgT.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
- ['run','mem'].forEach(k=>$('mg-'+k).hidden=k!==g);if(g!=='run')rn.pause()};
+ ['duel','run','mem'].forEach(k=>$('mg-'+k).hidden=k!==g);if(g!=='run')rn.pause()};
 
 
 /* --- Memória neon --- */
@@ -749,6 +801,107 @@ grid.onclick=e=>{const c=e.target.closest('.mm-card');if(!c||mm.lock||c.classLis
  else{mm.lock=true;setTimeout(()=>{face(a,false);face(b,false);mm.lock=false},800)}};
 $('mmNew').onclick=mmNew;
 mmNew();
+/* --- Duelo Neon (cartas) --- */
+{
+const DC=[['hana','Hana Rônin','花','M',1500,1200],['kit','Kitsune Glitch','狐','M',1300,1000],['oni','Oni Cromado','鬼','M',1900,1100],['dra','Dragão de Néon','龍','M',2400,2000],
+ ['sam','Samurai Holo','侍','M',1700,1300],['dro','Drone Sentinela','機','M',900,1800],['gat','Gato Pixel','猫','M',600,1500],['nin','Ninja de Dados','忍','M',1600,800],
+ ['mec','Mecha Sakura','鋼','M',2100,1700],['yok','Yokai Elétrico','妖','M',1400,1400],['gua','Guardiã do Visor','盾','M',1000,2100],['ser','Serpente Binária','蛇','M',1800,900],
+ ['cura','Pulso de Cura','癒','S',0,0,'Recupera 1000 PV.'],['raio','Raio Neon','雷','S',0,0,'Destrói o monstro mais forte do rival.'],
+ ['sobre','Sobrecarga','力','S',0,0,'Seu monstro mais forte em ataque ganha +600 ATK.'],['hack','Hack Rápido','電','S',0,0,'Compre 2 cartas.']
+].map(([id,n,k,t,a,d,x])=>({id,n,k,t,a,d,x}));
+const MON=DC.filter(c=>c.t==='M'),SPL=DC.filter(c=>c.t==='S'),TRIB=2000;
+const NM={p:'Você',a:'A IA'},other=w=>w==='p'?'a':'p';
+const mkDeck=()=>shuf([...shuf([...MON,...MON]).slice(0,14),...shuf([...SPL,...SPL]).slice(0,6)]);
+const side=()=>({lp:4000,deck:mkDeck(),hand:[],f:[null,null,null],sum:false});
+let S;
+const log=m=>{S.log.unshift(m);S.log=S.log.slice(0,3)};
+const atk=m=>m.c.a+(m.b||0);
+const mons=w=>S[w].f.map((m,i)=>m?{m,i}:null).filter(Boolean);
+const pT=()=>S.turn==='p'&&!S.over&&!S.busy;
+function finish(win,why){if(S.over)return;S.over=true;if(win==='p')ls.set('sn-dl-wins',ls.get('sn-dl-wins',0)+1);log(`${why} ${win==='p'?'Você venceu o duelo!':'A IA venceu o duelo.'}`)}
+function draw(w){const s=S[w];if(!s.deck.length){finish(other(w),w==='p'?'Seu deck acabou.':'O deck da IA acabou.');return false}s.hand.push(s.deck.pop());return true}
+function checkLp(){for(const w of['p','a'])S[w].lp=Math.max(0,S[w].lp);if(S.a.lp<=0)finish('p','Os PV da IA chegaram a zero.');else if(S.p.lp<=0)finish('a','Seus PV chegaram a zero.')}
+function canSummon(w,c){const s=S[w],n=mons(w).length;if(s.sum)return false;return c.a>=TRIB?n>0:n<3}
+function summon(w,hi,pos){const s=S[w],c=s.hand[hi];
+ if(c.a>=TRIB){const v=mons(w).sort((x,y)=>atk(x.m)-atk(y.m))[0];s.f[v.i]=null;log(`${NM[w]} sacrificou ${v.m.c.n}.`)}
+ s.f[s.f.indexOf(null)]={c,pos,b:0,att:false};s.hand.splice(hi,1);s.sum=true;log(`${NM[w]} invocou ${c.n} em ${pos==='A'?'ataque':'defesa'}.`)}
+function spellOk(w,c){if(c.id==='raio')return mons(other(w)).length>0;if(c.id==='sobre')return mons(w).some(x=>x.m.pos==='A');return true}
+function useSpell(w,hi){const s=S[w],c=s.hand[hi],o=other(w);s.hand.splice(hi,1);
+ if(c.id==='cura'){s.lp+=1000;log(`${NM[w]} usou Pulso de Cura: +1000 PV.`)}
+ else if(c.id==='raio'){const t=mons(o).sort((x,y)=>atk(y.m)-atk(x.m))[0];S[o].f[t.i]=null;log(`${NM[w]} usou Raio Neon e destruiu ${t.m.c.n}.`)}
+ else if(c.id==='sobre'){const t=mons(w).filter(x=>x.m.pos==='A').sort((x,y)=>atk(y.m)-atk(x.m))[0];t.m.b+=600;log(`${NM[w]} usou Sobrecarga: ${t.m.c.n} ganhou +600 ATK.`)}
+ else{log(`${NM[w]} usou Hack Rápido e comprou 2 cartas.`);if(draw(w))draw(w)}}
+const canAttack=m=>!S.first&&m.pos==='A'&&!m.att;
+function attack(w,i,j){const o=other(w),m=S[w].f[i];m.att=true;const A=atk(m);
+ if(j==null){S[o].lp-=A;log(`${m.c.n} atacou direto: −${A} PV ${o==='p'?'para você':'para a IA'}.`)}
+ else{const t=S[o].f[j];
+  if(t.pos==='A'){const T=atk(t);
+   if(A>T){S[o].f[j]=null;S[o].lp-=A-T;log(`${m.c.n} destruiu ${t.c.n}! Dano de ${A-T}.`)}
+   else if(A<T){S[w].f[i]=null;S[w].lp-=T-A;log(`${m.c.n} foi destruído por ${t.c.n}. Dano de ${T-A}.`)}
+   else{S[w].f[i]=null;S[o].f[j]=null;log(`${m.c.n} e ${t.c.n} se destruíram.`)}}
+  else{const D=t.c.d;
+   if(A>D){S[o].f[j]=null;log(`${m.c.n} destruiu ${t.c.n}, que estava em defesa.`)}
+   else if(A<D){S[w].lp-=D-A;log(`${t.c.n} resistiu: dano de ${D-A} para quem atacou.`)}
+   else log(`${t.c.n} bloqueou o ataque.`)}}
+ checkLp()}
+function endTurn(){if(S.over)return;const w=S.turn;S[w].f.forEach(m=>{if(m)m.att=false});S[w].sum=false;S.first=false;S.pick=null;S.att=null;S.turn=other(w);
+ if(S.turn==='a'){render();aiTurn()}else{if(draw('p'))log('Sua vez: você comprou uma carta.');render()}}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function aiTurn(){S.busy=true;render();await sleep(600);
+ if(!draw('a')){S.busy=false;render();return}
+ log('Vez da IA: ela comprou uma carta.');render();await sleep(700);
+ const s=S.a,act=async f=>{f();render();await sleep(850);return!S.over};
+ const myBest=()=>Math.max(0,...mons('a').map(x=>atk(x.m))),pBest=()=>Math.max(0,...mons('p').filter(x=>x.m.pos==='A').map(x=>atk(x.m)));
+ for(const id of['cura','raio','hack']){const hi=s.hand.findIndex(c=>c.id===id);if(hi<0||!spellOk('a',s.hand[hi]))continue;
+  if(id==='cura'&&s.lp>2500)continue;
+  if(id==='raio'&&Math.max(...mons('p').map(x=>x.m.pos==='A'?atk(x.m):x.m.c.d))<myBest())continue;
+  if(id==='hack'&&s.hand.length>4)continue;
+  if(!await act(()=>useSpell('a',hi))){S.busy=false;render();return}}
+ const cs=s.hand.map((c,i)=>({c,i})).filter(x=>x.c.t==='M'&&canSummon('a',x.c)).sort((x,y)=>y.c.a-x.c.a);
+ if(cs.length){const{c,i}=cs[0];await act(()=>summon('a',i,c.a>=pBest()||c.a>=c.d?'A':'D'))}
+ const so=s.hand.findIndex(c=>c.id==='sobre');if(so>=0&&spellOk('a',s.hand[so]))await act(()=>useSpell('a',so));
+ for(const{m,i}of mons('a')){if(S.over)break;if(S.a.f[i]!==m||!canAttack(m))continue;const A=atk(m),ps=mons('p');
+  if(!ps.length){await act(()=>attack('a',i,null));continue}
+  const k=ps.filter(x=>x.m.pos==='A'?atk(x.m)<A:x.m.c.d<A).sort((x,y)=>(y.m.pos==='A')-(x.m.pos==='A')||atk(y.m)-atk(x.m))[0];
+  if(k)await act(()=>attack('a',i,k.i))}
+ S.busy=false;if(S.over)render();else endTurn()}
+const cardH=(c,b=0)=>`<span class="dc dc-${c.t}"><span class="dc-k">${c.k}</span><b class="dc-n">${esc(c.n)}</b>${c.t==='M'?`<span class="dc-s">${b?`<i>${c.a+b}</i>`:c.a} / ${c.d}</span>`:`<span class="dc-x">${esc(c.x)}</span>`}</span>`;
+const zone=(m,attrs,cls)=>`<div class="dl-z">${m?`<button class="dl-fc${m.pos==='D'?' def':''}${cls}" ${attrs} aria-label="${esc(m.c.n)}, ${m.pos==='A'?'ataque':'defesa'}, ATK ${atk(m)}, DEF ${m.c.d}">${cardH(m.c,m.b)}<span class="dl-pos">${m.pos==='A'?'ATK':'DEF'}</span></button>`:''}</div>`;
+function render(){const P=S.p,A=S.a,my=pT();
+ $('dlAiLp').textContent=A.lp;$('dlAiHand').textContent=A.hand.length;$('dlAiDeck').textContent=A.deck.length;$('dlMyLp').textContent=P.lp;$('dlMyDeck').textContent=P.deck.length;
+ $('dlAiF').innerHTML=A.f.map((m,j)=>zone(m,`data-j="${j}" ${my&&S.att!=null?'':'disabled'}`,S.att!=null?' tgt':'')).join('');
+ $('dlMyF').innerHTML=P.f.map((m,i)=>zone(m,`data-i="${i}" ${my&&m&&canAttack(m)?'':'disabled'}`,S.att===i?' sel':'')).join('');
+ $('dlHand').innerHTML=P.hand.map((c,i)=>`<button class="dl-hc${S.pick===i?' sel':''}" data-h="${i}" ${my?'':'disabled'} aria-label="${esc(c.n)}${c.t==='M'?`, ATK ${c.a}, DEF ${c.d}`:`: ${esc(c.x)}`}">${cardH(c)}</button>`).join('');
+ $('dlLog').innerHTML=S.log.map(l=>`<span>${esc(l)}</span>`).join('');
+ let h='';
+ if(S.over)h=`<button class="btn-neon" data-a="new">Novo duelo</button>`;
+ else if(!my)h=`<span class="dl-wait">Vez da IA…</span>`;
+ else{
+  if(S.pick!=null){const c=P.hand[S.pick];
+   if(c.t==='M'){const ok=canSummon('p',c);
+    h+=ok?`<button class="btn-neon" data-a="sumA">Invocar em ataque</button><button class="btn-ghost" data-a="sumD">Invocar em defesa</button>`
+     :`<span class="dl-wait">${P.sum?'Você já invocou um monstro neste turno.':c.a>=TRIB?'Para invocar este monstro, você precisa ter um monstro seu em campo para sacrificar.':'Seus 3 espaços estão ocupados.'}</span>`}
+   else h+=spellOk('p',c)?`<button class="btn-neon" data-a="spell">Usar ${esc(c.n)}</button>`:`<span class="dl-wait">Esta carta não tem alvo agora.</span>`;
+   h+=`<button class="btn-ghost" data-a="cancel">Cancelar</button>`}
+  else if(S.att!=null){h+=mons('a').length?`<span class="dl-wait">Escolha um monstro da IA para atacar.</span>`:`<button class="btn-neon" data-a="direct">Ataque direto</button>`;h+=`<button class="btn-ghost" data-a="cancel">Cancelar</button>`}
+  h+=`<button class="btn-ghost" data-a="end">Encerrar turno</button>`}
+ $('dlAct').innerHTML=h+`<span class="dl-wins">Vitórias: ${ls.get('sn-dl-wins',0)}</span>`}
+function newDuel(){S={p:side(),a:side(),turn:'p',first:true,pick:null,att:null,over:false,busy:false,log:[]};for(let i=0;i<5;i++){draw('p');draw('a')}
+ log('Duelo iniciado! Você começa. No primeiro turno ninguém ataca.');render()}
+$('dlHand').onclick=e=>{const b=e.target.closest('.dl-hc');if(!b||!pT())return;const i=+b.dataset.h;S.pick=S.pick===i?null:i;S.att=null;render()};
+$('dlMyF').onclick=e=>{const b=e.target.closest('.dl-fc');if(!b||b.disabled||!pT())return;const i=+b.dataset.i;S.att=S.att===i?null:i;S.pick=null;render()};
+$('dlAiF').onclick=e=>{const b=e.target.closest('.dl-fc');if(!b||b.disabled||!pT()||S.att==null)return;attack('p',S.att,+b.dataset.j);S.att=null;render()};
+$('dlAct').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(a==='new')return newDuel();if(!pT())return;
+ if(a==='cancel'){S.pick=null;S.att=null}
+ else if(a==='sumA'||a==='sumD'){summon('p',S.pick,a==='sumA'?'A':'D');S.pick=null}
+ else if(a==='spell'){useSpell('p',S.pick);S.pick=null;checkLp()}
+ else if(a==='direct'){attack('p',S.att,null);S.att=null}
+ else if(a==='end')return endTurn();
+ render()};
+newDuel();
+}
+
 }
 
 /* fontes */
