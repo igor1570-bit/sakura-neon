@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Games — Sakura Neon</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-<meta name="description" content="Games do Sakura Neon: Neon Defense (tower defense), Duelo Neon (jogo de cartas), Hana Neon Run e Memória neon, direto no navegador, no celular ou no computador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<meta name="description" content="Games do Sakura Neon: Crônicas do Reino (tower defense medieval em pixel art), Neon Defense (tower defense), Duelo Neon (jogo de cartas), Hana Neon Run e Memória neon, direto no navegador, no celular ou no computador.">
 <link rel="canonical" href="https://sakuraneon.com/games.html">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sakura Neon"><meta property="og:locale" content="pt_BR">
@@ -379,6 +379,83 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
 .gc-art-td b:nth-of-type(3){transform:translateY(-34px);border-color:#ffb02e}
 .gc-card:hover .gc-art-td b{box-shadow:0 0 14px currentColor}
 .gc-card:hover .gc-art-td b:nth-of-type(2){transform:translateY(28px) scale(1.1)}
+/* ===== Crônicas do Reino (prefixo rk-) ===== */
+#mg-rk{--rk-bg:#2b2f3a;--rk-bd:#9aa6b8;--rk-gold:#f0c040;--rk-px:"Press Start 2P",monospace}
+.rk-menu,.rk-game{background:#1c1f27;border:3px solid var(--rk-bd);border-radius:6px;padding:14px;box-shadow:inset 0 0 0 3px #12141a}
+.rk-menu[hidden],.rk-game[hidden]{display:none}
+.rk-title h3{margin:0 0 8px;font:400 clamp(.9rem,3.4vw,1.4rem)/1.4 var(--rk-px);color:var(--rk-gold);text-shadow:3px 3px 0 #6b3a14}
+.rk-title p{margin:0 0 12px;color:#c8cdd6}
+.rk-h{margin:14px 0 8px;font:400 .66rem/1.6 var(--rk-px);color:var(--rk-gold)}
+.rk-btn{font:400 .6rem/1.4 var(--rk-px);background:#3a4150;color:#e8eef4;border:2px solid var(--rk-bd);border-radius:3px;padding:9px 10px;cursor:pointer;box-shadow:0 3px 0 #12141a;min-height:38px}
+.rk-btn:hover:not(:disabled){background:#4a5264}
+.rk-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 #12141a}
+.rk-btn:disabled{opacity:.45;cursor:not-allowed}
+.rk-btn[aria-pressed="true"],.rk-go{background:#8a5a1a;border-color:var(--rk-gold);color:#fff3c8}
+.rk-go:hover:not(:disabled){background:#a06a22}
+.rk-heroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.rk-hc,.rk-pw{display:flex;gap:10px;align-items:center;text-align:left;background:#2b2f3a;border:2px solid #4a5264;border-radius:4px;padding:8px;color:#e8eef4;cursor:pointer;font:inherit}
+.rk-hc canvas,.rk-pw canvas,.rk-new canvas{width:32px;height:36px;image-rendering:pixelated;flex:none}
+.rk-hc b,.rk-pw b{display:block;font:400 .6rem/1.5 var(--rk-px);color:#fff3c8}
+.rk-hc small,.rk-pw small{display:block;font-size:.76rem;color:#aab3c0;margin-top:2px}
+.rk-hc[aria-pressed="true"],.rk-pw.on{border-color:var(--rk-gold);box-shadow:0 0 0 2px #6b3a14}
+.rk-hc:disabled,.rk-pw:disabled{opacity:.45;cursor:not-allowed}
+.rk-hc:hover:not(:disabled),.rk-pw:hover:not(:disabled){border-color:var(--rk-bd)}
+.rk-opt2{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rk-opt2 .rk-h{margin:10px 6px 10px 0}
+.rk-opt2 small{color:#aab3c0}
+.rk-lv{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}
+.rk-l{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;background:#3a4150;border:2px solid #4a5264;border-radius:3px;color:#e8eef4;cursor:pointer;font:inherit}
+.rk-l b{font:400 .62rem var(--rk-px)}
+.rk-l small{font-size:.58rem;color:var(--rk-gold);letter-spacing:-1px;white-space:nowrap}
+.rk-l.rk-boss{border-color:#a83a3a}
+.rk-l[aria-pressed="true"]{border-color:var(--rk-gold);background:#5a4020}
+.rk-l:disabled{opacity:.4;cursor:not-allowed}
+.rk-detail{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;padding:12px;background:#2b2f3a;border:2px solid #4a5264;border-radius:4px}
+.rk-detail canvas{width:min(100%,320px);height:auto;aspect-ratio:16/9;image-rendering:pixelated;border:2px solid #12141a}
+.rk-detail>div{flex:1;min-width:200px}
+.rk-detail p{margin:6px 0;color:#c8cdd6}
+.rk-detail .rk-h{margin-top:0}
+.rk-new{display:flex;gap:8px;align-items:center}
+.rk-hud{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+.rk-st{font:400 .66rem var(--rk-px);color:#e8eef4}
+.rk-st b{color:var(--rk-gold)}
+.rk-fill{flex:1}
+.rk-wrap{position:relative;border:3px solid #12141a;border-radius:3px;overflow:hidden}
+#rkCv{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation;cursor:pointer;background:#2a3a22}
+.rk-ban{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:92%;text-align:center;background:rgba(18,20,26,.88);border:2px solid var(--rk-bd);border-radius:4px;padding:8px 12px;pointer-events:none}
+.rk-ban[hidden]{display:none}
+.rk-ban b{display:block;font:400 clamp(.55rem,2vw,.8rem)/1.5 var(--rk-px);color:var(--rk-gold)}
+.rk-ban span{display:block;font-size:clamp(.68rem,2vw,.86rem);color:#e8eef4;margin-top:4px}
+.rk-toast{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:400 clamp(.5rem,1.8vw,.66rem) var(--rk-px);color:#fff3c8;background:rgba(18,20,26,.85);padding:6px 10px;border-radius:3px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.rk-toast.on{opacity:1}
+.rk-res{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:rgba(18,20,26,.85);padding:10px;overflow:auto}
+.rk-res[hidden]{display:none}
+.rk-res h3{margin:0;font:400 clamp(.8rem,3vw,1.3rem)/1.4 var(--rk-px);color:var(--rk-gold);text-shadow:3px 3px 0 #6b3a14}
+.rk-res p{margin:0;color:#e8eef4}
+.rk-stars{font-size:clamp(1.4rem,5vw,2.2rem);color:var(--rk-gold);letter-spacing:6px}
+.rk-rb{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rk-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:10px}
+.rk-ic{font-size:1.4rem;width:32px;text-align:center;flex:none;font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
+.rk-info{margin-top:10px;padding:12px;background:#2b2f3a;border:2px solid #4a5264;border-radius:4px;color:#d8dde6;font-size:.9rem;min-height:3em}
+.rk-info p{margin:6px 0}
+.rk-info .rk-h{margin-top:0}
+.rk-tip{color:#aab3c0}
+.rk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin:8px 0}
+.rk-opt{display:flex;flex-direction:column;gap:3px;text-align:left;background:#3a4150;border:2px solid #4a5264;border-radius:4px;padding:8px;color:#e8eef4;cursor:pointer;font:inherit}
+.rk-opt:hover:not(:disabled){border-color:var(--rk-gold)}
+.rk-opt:disabled{opacity:.45;cursor:not-allowed}
+.rk-opt b{font:400 .56rem/1.5 var(--rk-px);color:#fff3c8}
+.rk-opt em{font-style:normal;font-weight:700;color:var(--rk-gold);font-size:.82rem}
+.rk-opt small{color:#aab3c0;font-size:.76rem}
+.rk-opt .rk-ic{width:auto;text-align:left}
+.rk-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.rk-acts .rk-grid{flex-basis:100%}
+.rk-help{margin-top:12px;color:var(--mut)}
+.rk-help summary{cursor:pointer;color:var(--txt);font-weight:600}
+.rk-help p{margin:6px 0}
+@media(max-width:600px){.rk-lv{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gc-art-rk{background:linear-gradient(#3a6a2a,#2a4a22);image-rendering:pixelated}
+.gc-art-rk canvas{width:100%;height:100%;image-rendering:pixelated;object-fit:cover}
 </style>
 </head>
 <body>
@@ -409,6 +486,10 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
    <h2 class="sec-title">Sakura <span>Games</span></h2>
    <p class="sec-sub">Jogos rápidos no clima do Sakura Neon, direto no navegador, no celular ou no computador. Novos jogos chegam em breve.</p>
    <div class="gc-grid" id="mgTabs" role="group" aria-label="Escolha o jogo">
+    <button class="gc-card" data-g="rk" aria-pressed="false" aria-controls="mg-rk">
+     <span class="gc-art gc-art-rk" aria-hidden="true"><canvas id="rkCardArt" width="160" height="90"></canvas></span>
+     <span class="gc-body"><span class="gc-tag">Tower defense · Pixel art · Novo</span><b class="gc-t">Crônicas do Reino</b><span class="gc-d">30 batalhas medievais, 6 torres, soldados, 3 heróis e chefes. Defenda o castelo.</span><span class="gc-play">Jogar ▸</span></span>
+    </button>
     <button class="gc-card" data-g="td" aria-pressed="false" aria-controls="mg-td">
      <span class="gc-art gc-art-td" aria-hidden="true"><i></i><b>光</b><b>雷</b><b>砲</b></span>
      <span class="gc-body"><span class="gc-tag">Tower defense · Novo</span><b class="gc-t">Neon Defense</b><span class="gc-d">6 mapas, 6 torres com especializações, poderes e chefes. Defenda o núcleo de Neo-Tóquio.</span><span class="gc-play">Jogar ▸</span></span>
@@ -433,6 +514,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
    <p class="gc-hint" id="mgHint">Escolha um jogo acima para começar.</p>
 
 
+   <div class="mg-panel" id="mg-rk" hidden><div id="rkRoot"></div></div>
    <div class="mg-panel" id="mg-td" hidden>
     <div class="td-menu" id="tdMenuBox"></div>
     <div id="tdGame" hidden>
@@ -498,6 +580,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
  </div>
 </footer>
 
+<script src="reino.js"></script>
 <script>
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -876,7 +959,7 @@ return{pause};
 
 function openGame(g,scroll){const card=mgT.querySelector(`[data-g="${g}"]`);if(!card)return;
  mgT.querySelectorAll('.gc-card[data-g]').forEach(x=>x.setAttribute('aria-pressed',x===card));
- ['td','duel','run','mem'].forEach(k=>$('mg-'+k).hidden=k!==g);if(g!=='run')rn.pause();if(g!=='td')td.pause();$('mgHint').hidden=true;
+ ['rk','td','duel','run','mem'].forEach(k=>$('mg-'+k).hidden=k!==g);if(g!=='rk'&&window.Reino)Reino.pause();if(g!=='run')rn.pause();if(g!=='td')td.pause();$('mgHint').hidden=true;
  if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);
  if(scroll)$('mg-'+g).scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'})}
 mgT.onclick=e=>{const b=e.target.closest('.gc-card[data-g]');if(b)openGame(b.dataset.g,true)};
