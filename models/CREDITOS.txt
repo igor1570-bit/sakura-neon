@@ -1,0 +1,9 @@
+Modelos 3D de Quaternius (https://quaternius.com), licenca CC0 1.0 (dominio publico).
+Obtidos em poly.pizza em 2026-12-21:
+zumbi-a.glb  https://poly.pizza/m/JoBvxIUpZP
+zumbi-b.glb  https://poly.pizza/m/VlXjG0N8Eg
+arma-pistol.glb  https://poly.pizza/m/52kQzphmeF
+arma-smg.glb  https://poly.pizza/m/7ehatxr7FY
+arma-shot.glb  https://poly.pizza/m/29FXKu7G91
+arma-sniper.glb  https://poly.pizza/m/ASOMZIErq3
+arma-revolver.glb  https://poly.pizza/m/9C26wSpMS0
