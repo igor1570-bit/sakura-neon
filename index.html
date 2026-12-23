@@ -266,7 +266,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
  <section id="noticias">
   <div class="wrap">
    <h2 class="sec-title">Notícias <span>da semana</span></h2>
-   <p class="sec-sub">Anúncios da Jump Festa 2027 (19 e 20/12/2026) e novidades da temporada. Conferido em 22/12/2026.</p>
+   <p class="sec-sub">Anúncios da Jump Festa 2027 e novidades da semana. Conferido em 23/12/2026.</p>
    <div class="grid" id="news"></div>
   </div>
  </section>
@@ -325,7 +325,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
    <div class="ft-brand">
     <a class="ft-logo" href="#topo"><span class="ft-kanji" aria-hidden="true">桜</span><span>Sakura <b>Neon</b></span></a>
     <p>Portal de fã sobre anime em português: notícias, temporada, promoções no Brasil e guia de recomendações.</p>
-    <p class="ft-upd">Conteúdo conferido em 22/12/2026</p>
+    <p class="ft-upd">Conteúdo conferido em 23/12/2026</p>
    </div>
    <nav class="ft-col" aria-label="Seções do site">
     <h3>Seções</h3>
@@ -361,6 +361,36 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
 <script>
 const ANN='https://www.animenewsnetwork.com/news/';
 const NEWS=[
+{id:'skr',img:'img/c197620.png',cat:'Trailer',date:'2026-12-23',
+ title:'Sekiro: No Defeat estreia em 6 de janeiro com vídeo e abertura de KITAMI',
+ sum:'O anime do jogo da FromSoftware terá 8 episódios e abertura "KIN-GYO". A Crunchyroll transmite fora do Japão.',
+ src:ANN+'2026-12-23/sekiro-no-defeat-tv-anime-new-video-reveals-opening-song-january-6-debut/.245139',
+ f:{t:'Sekiro: No Defeat',jp:'SEKIRO: NO DEFEAT',
+  syn:'Adaptação do jogo Sekiro: Shadows Die Twice. O shinobi Sekiro luta para proteger Kuro, o herdeiro divino, em meio às guerras do clã Ashina.',
+  studio:'Qzil.la',dir:'Kenichi Kutsuna',auth:'Baseado no jogo da FromSoftware (direção de Hidetaka Miyazaki)',eps:'8 episódios',
+  watch:'Crunchyroll',prem:'6/1/2027 (Tokyo MX, 22h30 no Japão)',
+  exp:['Abertura "KIN-GYO", de KITAMI (projeto solo de Reiji Okamoto, do OKAMOTO\'S)','Elenco dos jogos de volta: Daisuke Namikawa (Sekiro), Miyuki Satō (Kuro) e Kenjirō Tsuda (Genichiro)','Roteiro de Takuya Satou e música de Shūta Hasunuma'],
+  url:'https://sekiro-anime.jp/'}},
+{id:'mdl',img:'img/c206298.png',cat:'Filme',date:'2026-12-23',
+ title:'Filme de Medalist ganha trailer completo com música de Tatsuya Kitani',
+ sum:'O longa estreia em 19 de fevereiro no Japão e continua a história após a 2ª temporada.',
+ src:ANN+'2026-12-23/medalist-anime-film-full-trailer-unveils-tatsuya-kitani-theme-song/.245161',
+ f:{t:'Medalist — O Filme',jp:'劇場版 メダリスト (Gekijōban Medalist)',
+  syn:'Inori Yuitsuka sonha em ser patinadora artística e treina com o técnico Tsukasa Akeuraji. O filme se passa depois do fim da 2ª temporada da série.',
+  studio:'ENGI (segundo o AniList)',dir:'Não divulgado nas fontes consultadas',auth:'Tsurumaikada (mangá)',eps:'Filme',
+  watch:'Série: Disney+. Filme no Brasil: sem data.',prem:'19/2/2027 (Japão)',
+  exp:['Música-tema "Yakan Hikō", de Tatsuya Kitani','Elenco e equipe da série de TV voltam','Novo visual principal divulgado pela Kadokawa'],
+  url:'https://medalist-pr.com/'}},
+{id:'slm',img:'img/c217331.jpg',cat:'Nova temporada',date:'2026-12-22',
+ title:'Slime: 4ª temporada volta em julho de 2027 e spin-off de Clayman sai em abril',
+ sum:'As partes 3 e 4 serão exibidas em sequência a partir de julho de 2027 e a parte final chega em abril de 2028. O spin-off "Clayman Revenge" ganhou vídeo.',
+ src:ANN+'2026-12-22/that-time-i-got-reincarnated-as-a-slime-anime-season-4-reveals-debuts-for-parts-4-5-clayman-revenge-/.245127',
+ f:{t:'That Time I Got Reincarnated as a Slime — 4ª temporada',jp:'転生したらスライムだった件 第4期 (Tensei Shitara Slime Datta Ken)',
+  syn:'Satoru Mikami morre e renasce como um slime em outro mundo. Como Rimuru Tempest, ele constrói uma nação de monstros e lida com reinos e lordes demônios.',
+  studio:'8-Bit',dir:'Não divulgado nas fontes consultadas',auth:'Fuse (light novel)',eps:'Exibição em partes: partes 3 e 4 em julho de 2027, parte 5 (final) em abril de 2028',
+  watch:'Crunchyroll',prem:'Partes 1 e 2 estrearam em 3/4/2026; parte 3 em julho de 2027 (Japão)',
+  exp:['Partes 3 e 4 exibidas sem pausa','Spin-off "Clayman Revenge" em abril de 2027, com Takehito Koyasu como Clayman','Kazuya Nakai, Aki Toyosaki e Rina Hidaka no elenco do spin-off'],
+  url:'https://www.ten-sura.com/anime/tensura'}},
 {id:'mkr',img:'img/c178868.jpg',cat:'Trailer',date:'2026-12-21',
  title:'Magic Knight Rayearth: 2ª parte ganha vídeo, novos dubladores e músicas',
  sum:'Polkadot Stingray canta a abertura "Enten" e o FictionJunction YUUKA volta após quase 20 anos com o encerramento "Watashi ga Iru yo".',
@@ -381,26 +411,6 @@ const NEWS=[
   watch:'Netflix',prem:'9/1/2027 (TV Asahi no Japão e Netflix no mundo todo, episódios semanais)',
   exp:['Abertura "Miserareteshimatta" e encerramento "Hitoni", ambos do SUPER BEAVER','Natsuki Hanae como Rokuro Kashiwaya','Taku Yashiro (Asagao Konjakutei) e Yōji Ueda (Hassho Tsubakiya) no elenco'],
   url:'https://www.netflix.com/title/82701514'}},
-{id:'csm',img:'img/c204429.jpg',cat:'Nova temporada',date:'2026-12-19',
- title:'Chainsaw Man: Arco dos Assassinos estreia no verão japonês de 2027',
- sum:'Terceiro teaser revelou a janela de estreia e novos dubladores, como Yūma Uchida (Yoshida) e Yū Kobayashi (Quanxi).',
- src:ANN+'2026-12-19/chainsaw-man-assassins-arc-anime-reveals-summer-2027-debut-more-cast-in-teaser-trailer/.245035',
- f:{t:'Chainsaw Man: Arco dos Assassinos',jp:'チェンソーマン 刺客篇 (Chainsaw Man Shikaku-hen)',
-  syn:'Continuação direta do filme Chainsaw Man – O Filme: Arco da Reze. Denji segue como caçador de demônios a serviço da Segurança Pública e vira alvo de assassinos enviados de vários países, que querem o coração do Homem-Motosserra.',
-  studio:'MAPPA',dir:'Tatsuya Yoshihara (diretor do filme Arco da Reze)',auth:'Tatsuki Fujimoto (mangá)',eps:'Não divulgado',
-  watch:'Série e filme anteriores: Crunchyroll. Plataforma desta parte no Brasil: a confirmar.',prem:'Verão de 2027 no Japão (sem data exata)',
-  exp:['Roteiro de Hiroshi Seko e trilha de kensuke ushio, que voltam da equipe anterior','Character design de Kazutaka Sugiyama','Elenco novo: Mamiko Noto (Mestre), Jin Urayama (Papai Noel) e Ryōtarō Okiayu (Irmão Mais Velho)'],
-  url:'https://www.chainsawman.dog/assassin/'}},
-{id:'ddd',img:'img/c198966.png',cat:'Nova temporada',date:'2026-12-19',
- title:'Dan Da Dan: 3ª temporada em julho de 2027 e filme do "Arco Zuma" em 2028',
- sum:'A Jump Festa trouxe key visual, equipe e elenco da nova temporada e anunciou DAN DA DAN: The Movie.',
- src:ANN+'2026-12-19/dan-da-dan-reveals-july-2027-debut-for-season-3-anime-film-adapting-zuma-arc-debuting-in-2028/.245004',
- f:{t:'Dan Da Dan — 3ª temporada',jp:'ダンダダン 第3期',
-  syn:'Momo, que acredita em fantasmas, e Okarun, fã de alienígenas, acabam envolvidos com os dois tipos de fenômeno ao mesmo tempo. A série mistura batalhas sobrenaturais, ficção científica e comédia romântica.',
-  studio:'Science SARU',dir:'Tetsuya Wakano (3ª temporada); Fūga Yamashiro dirige o filme',auth:'Yukinobu Tatsu (mangá)',eps:'Não divulgado',
-  watch:'Temporadas anteriores: Netflix e Crunchyroll. 3ª temporada no Brasil: a confirmar.',prem:'Julho de 2027 (Japão)',
-  exp:['Troca de direção na série: sai Fūga Yamashiro, entra Tetsuya Wakano','Filme adapta o "Arco Zuma" do mangá, previsto para 2028','Masamichi Ishiyama segue no character design'],
-  url:'https://anime-dandadan.com/'}},
 {id:'spy',img:'img/c219714.jpg',cat:'Nova temporada',date:'2026-12-20',
  title:'Spy×Family: 4ª temporada em outubro de 2027 e segundo filme anunciado',
  sum:'O novo longa terá história original supervisionada pelo autor Tatsuya Endō e sai no inverno japonês de 2027.',
@@ -411,16 +421,6 @@ const NEWS=[
   watch:'Temporadas anteriores: Crunchyroll.',prem:'Outubro de 2027 (Japão)',
   exp:['Ilustração comemorativa do character designer Satoshi Kadowaki','2º filme com história original: "quando duas garotas de países diferentes se encontram, a história começa a cantar"','Filme previsto para o inverno de 2027 no Japão'],
   url:'https://spy-family.net/tvseries/'}},
-{id:'hq',img:'img/c174871.jpg',cat:'Filme',date:'2026-12-19',
- title:'Haikyu!! VS O Pequeno Gigante estreia em 4 de junho de 2027 no Japão',
- sum:'Segundo filme da fase final ganhou teaser, visual e cinco novos dubladores.',
- src:ANN+'2026-12-19/2nd-haikyu-anime-sequel-film-new-video-reveals-june-4-opening/.245034',
- f:{t:'Haikyu!! VS O Pequeno Gigante',jp:'劇場版ハイキュー!! VS 小さな巨人',
-  syn:'Continuação de Haikyu!! A Batalha do Lixão. No Torneio Nacional de Primavera, o Karasuno enfrenta a Kamomedai nas quartas de final.',
-  studio:'Production I.G',dir:'Susumu Mitsunaka',auth:'Haruichi Furudate (mangá)',eps:'Filme',
-  watch:'Lançamento no Brasil: sem data.',prem:'4 de junho de 2027 (Japão)',
-  exp:['Takanori Miyazaki dubla Gao Hakuba, da Kamomedai','Segundo filme do projeto Haikyu!! FINAL','Curta especial "Bakemono-tachi no Iku Tokoro" anunciado junto'],
-  url:'https://haikyu.jp/movie/'}},
 {id:'op',img:'img/c215855.jpg',cat:'Filme',date:'2026-12-20',
  title:'One Piece Film: God Valley chega aos cinemas japoneses em 6 de agosto de 2027',
  sum:'Teaser e visual mostram o filme sobre o "Incidente de God Valley", com Eiichiro Oda como produtor geral.',
