@@ -266,7 +266,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
  <section id="noticias">
   <div class="wrap">
    <h2 class="sec-title">Notícias <span>da semana</span></h2>
-   <p class="sec-sub">Anúncios da Jump Festa 2027 e novidades da semana. Conferido em 23/12/2026.</p>
+   <p class="sec-sub">Anúncios da Jump Festa 2027 e novidades da semana. Conferido em 24/12/2026.</p>
    <div class="grid" id="news"></div>
   </div>
  </section>
@@ -325,7 +325,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
    <div class="ft-brand">
     <a class="ft-logo" href="#topo"><span class="ft-kanji" aria-hidden="true">桜</span><span>Sakura <b>Neon</b></span></a>
     <p>Portal de fã sobre anime em português: notícias, temporada, promoções no Brasil e guia de recomendações.</p>
-    <p class="ft-upd">Conteúdo conferido em 23/12/2026</p>
+    <p class="ft-upd">Conteúdo conferido em 24/12/2026</p>
    </div>
    <nav class="ft-col" aria-label="Seções do site">
     <h3>Seções</h3>
@@ -361,6 +361,36 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
 <script>
 const ANN='https://www.animenewsnetwork.com/news/';
 const NEWS=[
+{id:'fla',img:'img/c213131.jpg',cat:'Estreia',date:'2026-12-23',
+ title:'Fall in Love, You False Angels estreia em abril de 2027 na TV japonesa',
+ sum:'O romance escolar produzido pelo MAPPA ganhou visual de Natal e mês de estreia. O anime também sairá na Netflix, com data a confirmar.',
+ src:ANN+'2026-12-23/fall-in-love-you-false-angels-anime-reveals-april-2027-tv-debut/.245192',
+ f:{t:'Fall in Love, You False Angels',jp:'恋せよまやかし天使ども (Koiseyo Mayakashi Tenshi-domo)',
+  syn:'Otogi Katsura parece uma representante de classe angelical, mas é direta e briguenta. O vice Toki Ninomae descobre esse lado, revela que também esconde o seu, e os dois passam a guardar o segredo um do outro.',
+  studio:'MAPPA',dir:'Taichi Okamoto (nome romanizado segundo o AniList)',auth:'Coco Uzuki (mangá)',eps:'Não divulgado',
+  watch:'Netflix anunciada no Japão; disponibilidade no Brasil a confirmar',prem:'Abril de 2027 (TV japonesa); streaming sem data',
+  exp:['Nao Ojika como Otogi e Taito Ban como Toki','Produção musical de kensuke ushio','Adapta mangá premiado no Kodansha Manga Awards de 2025'],
+  url:'https://koidomo-anime.com/'}},
+{id:'tkn',img:'img/c221501.jpg',cat:'Nova temporada',date:'2026-12-23',
+ title:'Reincarnated as a Sword terá 3ª temporada',
+ sum:'O anúncio veio com vídeo e visual logo após o fim da 2ª temporada. Ainda não há data de estreia.',
+ src:ANN+'2026-12-23/reincarnated-as-a-sword-anime-gets-3rd-season/.245175',
+ f:{t:'Reincarnated as a Sword — 3ª temporada',jp:'転生したら剣でした 第3期 (Tensei Shitara Ken Deshita)',
+  syn:'Um homem renasce como uma espada mágica com consciência e salva Fran, uma garota-gato, da escravidão. Ela se torna sua portadora, e os dois viajam em busca de mais força.',
+  studio:'Não divulgado (2ª temporada: C2C)',dir:'Não divulgado (2ª temporada: Shinji Ishihira)',auth:'Yuu Tanaka (light novel), com ilustrações de LLO',eps:'Não divulgado',
+  watch:'3ª temporada no Brasil: não divulgado',prem:'Sem data',
+  exp:['Vídeo e visual de anúncio já divulgados','Continuação da 2ª temporada, que teve o arco Seedrun','Equipe, elenco e estreia da nova temporada ainda a confirmar'],
+  url:'https://tenken-anime.com/'}},
+{id:'rtn',img:null,cat:'Nova temporada',date:'2026-12-23',
+ title:'A Returner\'s Magic Should Be Special terá 3ª temporada',
+ sum:'A continuação foi anunciada com um trailer logo após o fim da 2ª temporada. A estreia ainda não tem data.',
+ src:ANN+'2026-12-23/a-returner-magic-should-be-special-anime-gets-3rd-season/.245174',
+ f:{t:'A Returner\'s Magic Should Be Special — 3ª temporada',jp:'帰還者の魔法は特別です (Kikansha no Mahō wa Tokubetsu Desu)',
+  syn:'Depois que seu grupo falha em salvar o mundo do Mundo das Sombras, o mago Desir Herman volta treze anos no tempo. Ele reúne os companheiros outra vez para impedir a catástrofe.',
+  studio:'Não divulgado (2ª temporada: Arvo Animation)',dir:'Não divulgado (2ª temporada: Taishi Kawaguchi)',auth:'Usonan (história original) e Wookjakga (webtoon)',eps:'Não divulgado',
+  watch:'Temporadas anteriores: Crunchyroll. 3ª temporada: a confirmar.',prem:'Sem data',
+  exp:['Trailer de anúncio já divulgado','Continuação da 2ª temporada, encerrada em dezembro de 2026','Equipe, elenco e estreia da nova temporada ainda a confirmar'],
+  url:'https://returners-magic.com/'}},
 {id:'skr',img:'img/c197620.png',cat:'Trailer',date:'2026-12-23',
  title:'Sekiro: No Defeat estreia em 6 de janeiro com vídeo e abertura de KITAMI',
  sum:'O anime do jogo da FromSoftware terá 8 episódios e abertura "KIN-GYO". A Crunchyroll transmite fora do Japão.',
@@ -401,16 +431,6 @@ const NEWS=[
   watch:'Crunchyroll',prem:'1ª parte estreou em 7/10/2026 na TV Asahi; data da 2ª parte a confirmar',
   exp:['Abertura "Enten", de Polkadot Stingray','Encerramento "Watashi ga Iru yo", do FictionJunction YUUKA (Yuki Kajiura e Yuuka Nanri)','Novos dubladores: Yūki Ono (Lantis), Simba Tsuchiya (Eagle Vision) e Yū Serizawa (Asuka)'],
   url:'https://rayearth-anime.com/'}},
-{id:'akn',img:'img/c213360.jpg',cat:'Trailer',date:'2026-12-20',
- title:'Akane-banashi: 2ª temporada estreia em 9 de janeiro com vídeo e músicas do SUPER BEAVER',
- sum:'Primeiro vídeo promocional saiu na Jump Festa e Natsuki Hanae entra no elenco. A Netflix lança a temporada no mundo todo no mesmo dia.',
- src:ANN+'2026-12-20/akane-banashi-season-2-anime-reveals-1st-promo-video-new-cast-member-theme-songs-artist/.245031',
- f:{t:'Akane-banashi — 2ª temporada',jp:'あかね噺 第2期 (Akane-banashi)',
-  syn:'Inspirada pelo pai, Akane Osaki quer chegar ao posto de shin\'uchi no rakugo, a arte japonesa de contar histórias. Agora aprendiz oficial da escola de Shiguma, ela começa o treino no teatro Yasaka-tei no "Arco Zenza".',
-  studio:'ZEXCS',dir:'Ayumu Watanabe',auth:'Yūki Suenaga (roteiro) e Takamasa Moue (arte)',eps:'Não divulgado',
-  watch:'Netflix',prem:'9/1/2027 (TV Asahi no Japão e Netflix no mundo todo, episódios semanais)',
-  exp:['Abertura "Miserareteshimatta" e encerramento "Hitoni", ambos do SUPER BEAVER','Natsuki Hanae como Rokuro Kashiwaya','Taku Yashiro (Asagao Konjakutei) e Yōji Ueda (Hassho Tsubakiya) no elenco'],
-  url:'https://www.netflix.com/title/82701514'}},
 {id:'spy',img:'img/c219714.jpg',cat:'Nova temporada',date:'2026-12-20',
  title:'Spy×Family: 4ª temporada em outubro de 2027 e segundo filme anunciado',
  sum:'O novo longa terá história original supervisionada pelo autor Tatsuya Endō e sai no inverno japonês de 2027.',
@@ -420,27 +440,7 @@ const NEWS=[
   studio:'WIT STUDIO e CloverWorks (segundo o AniList)',dir:'Não confirmado nas fontes consultadas',auth:'Tatsuya Endō (mangá)',eps:'Não divulgado',
   watch:'Temporadas anteriores: Crunchyroll.',prem:'Outubro de 2027 (Japão)',
   exp:['Ilustração comemorativa do character designer Satoshi Kadowaki','2º filme com história original: "quando duas garotas de países diferentes se encontram, a história começa a cantar"','Filme previsto para o inverno de 2027 no Japão'],
-  url:'https://spy-family.net/tvseries/'}},
-{id:'op',img:'img/c215855.jpg',cat:'Filme',date:'2026-12-20',
- title:'One Piece Film: God Valley chega aos cinemas japoneses em 6 de agosto de 2027',
- sum:'Teaser e visual mostram o filme sobre o "Incidente de God Valley", com Eiichiro Oda como produtor geral.',
- src:ANN+'2026-12-20/one-piece-film-god-valley-opens-in-japan-on-august-6-2027/.245051',
- f:{t:'One Piece Film: God Valley',jp:'ONE PIECE FILM GOD VALLEY',
-  syn:'O filme adapta o "Incidente de God Valley" do mangá: uma batalha 38 anos antes da história principal, com os Piratas Rocks, os Piratas do Roger, a Marinha e os Nobres Mundiais.',
-  studio:'Não confirmado nas fontes consultadas',dir:'Yasunori Koyama (segundo o AniList)',auth:'Eiichiro Oda (mangá; produtor geral do filme)',eps:'Filme',
-  watch:'Lançamento no Brasil: sem data.',prem:'6 de agosto de 2027 (Japão)',
-  exp:['Primeiro filme focado no passado de Roger e dos Rocks','A série de TV segue no arco de Elbaph','Outro longa, One Piece Film BAAD, está previsto para 2029'],
-  url:'https://www.onepiece-film.jp/'}},
-{id:'ww',img:'img/c199793.png',cat:'Nova temporada',date:'2026-12-20',
- title:'Witch Watch: 2ª temporada estreia em outubro de 2027',
- sum:'Teaser confirma exibição aos domingos às 17h na MBS/TBS e nova transmissão mundial.',
- src:ANN+'2026-12-20/witch-watch-anime-2nd-season-reveals-october-2027-debut-in-video/.245044',
- f:{t:'Witch Watch — 2ª temporada',jp:'ウィッチウォッチ 第2期',
-  syn:'A bruxa Nico volta a morar com Morihito, seu amigo de infância e descendente de ogros, que vira seu "familiar" e guarda-costas. Comédia sobrenatural do autor de SKET Dance.',
-  studio:'Bibury Animation Studios',dir:'Hiroshi Ikehata',auth:'Kenta Shinohara (mangá)',eps:'Não divulgado',
-  watch:'Plataforma no Brasil: a confirmar (o anime terá streaming mundial).',prem:'Outubro de 2027 (Japão)',
-  exp:['Mesmo horário nobre de domingo, 17h, na MBS/TBS','Roteiro de Deco Akao e música de Yukari Hashimoto','Character design de Haruko Iizuka, Kaishū Sugimura e Yuki Sawa'],
-  url:'https://witchwatch-anime.com/'}},
+  url:'https://spy-family.net/tvseries/'}}
 ];
 
 const HERO=[
@@ -481,7 +481,7 @@ const ARTS=[
 ];
 
 const SOURCES=[
-['Anime News Network — Chainsaw Man: Arco dos Assassinos',NEWS[2].src],['Anime News Network — Dan Da Dan 3ª temporada e filme',NEWS[3].src],['Anime News Network — Spy×Family 4ª temporada e filme',NEWS[4].src],['Anime News Network — Haikyu!! VS O Pequeno Gigante',NEWS[5].src],['Anime News Network — One Piece Film: God Valley',NEWS[6].src],['Anime News Network — Witch Watch 2ª temporada',NEWS[7].src],['Anime News Network — Magic Knight Rayearth 2ª parte',NEWS[0].src],['Anime News Network — Akane-banashi 2ª temporada',NEWS[1].src],
+['Anime News Network — Fall in Love, You False Angels',NEWS[0].src],['Anime News Network — Reincarnated as a Sword 3ª temporada',NEWS[1].src],['Anime News Network — A Returner\'s Magic Should Be Special 3ª temporada',NEWS[2].src],['Anime News Network — Sekiro: No Defeat',NEWS[3].src],['Anime News Network — Medalist — O Filme',NEWS[4].src],['Anime News Network — Slime 4ª temporada',NEWS[5].src],['Anime News Network — Magic Knight Rayearth 2ª parte',NEWS[6].src],['Anime News Network — Spy×Family 4ª temporada e filme',NEWS[7].src],
 ['AniList — temporada de outono 2026','https://anilist.co/search/anime?year=2026&season=FALL'],['AniList — temporada de inverno 2027','https://anilist.co/search/anime?year=2027&season=WINTER'],['AniList — próximos lançamentos','https://anilist.co/search/anime/upcoming'],
 ['Netflix — planos e preços (Brasil)','https://help.netflix.com/pt/node/24926'],['Amazon Prime Brasil','https://www.amazon.com.br/amazonprime'],['Disney+ Brasil','https://www.disneyplus.com/pt-br'],['Game Over Drive — planos da Crunchyroll em 2026','https://gameoverdrive.com.br/crunchyroll-planos-precos-assinaturas-brasil-2026/'],
 ['Blog BBM — JBC pré-venda de dezembro','https://blogbbm.com/2026/11/06/jbc-inicia-pre-venda-de-varias-obras-para-dezembro/'],['Blog BBM — NewPOP pré-venda 12/2026','https://blogbbm.com/2026/11/07/newpop-inicia-pre-vendas-para-12-2026/'],['J-Wave — Panini na CCXP26','https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/']
