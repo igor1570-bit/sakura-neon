@@ -266,7 +266,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
  <section id="noticias">
   <div class="wrap">
    <h2 class="sec-title">Notícias <span>da semana</span></h2>
-   <p class="sec-sub">Trailers, estreias e novas temporadas da semana. Conferido em 25/12/2026.</p>
+   <p class="sec-sub">Trailers, estreias e novas temporadas da semana. Conferido em 26/12/2026.</p>
    <div class="grid" id="news"></div>
   </div>
  </section>
@@ -325,7 +325,7 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
    <div class="ft-brand">
     <a class="ft-logo" href="#topo"><span class="ft-kanji" aria-hidden="true">桜</span><span>Sakura <b>Neon</b></span></a>
     <p>Portal de fã sobre anime em português: notícias, temporada, promoções no Brasil e guia de recomendações.</p>
-    <p class="ft-upd">Conteúdo conferido em 25/12/2026</p>
+    <p class="ft-upd">Conteúdo conferido em 26/12/2026</p>
    </div>
    <nav class="ft-col" aria-label="Seções do site">
     <h3>Seções</h3>
@@ -361,6 +361,36 @@ section:nth-of-type(even){background:linear-gradient(180deg,var(--bg2),var(--bg)
 <script>
 const ANN='https://www.animenewsnetwork.com/news/';
 const NEWS=[
+{id:'htr',img:'img/c221606.jpg',cat:'Nova temporada',date:'2026-12-25',
+ title:'Firefly Wedding terá 2ª temporada em 2027',
+ sum:'A Fuji TV anunciou a continuação com vídeo e visual no dia do último episódio da 1ª temporada. O mês de estreia ainda não foi divulgado.',
+ src:ANN+'2026-12-25/firefly-wedding-anime-gets-2nd-season-in-2027/.245204',
+ f:{t:'Firefly Wedding — 2ª temporada',jp:'ホタルの嫁入り 第2期 (Hotaru no Yomeiri)',
+  syn:'Satoko, filha de um nobre, está muito doente e tem pouco tempo de vida. Na mira do assassino Shinpei, ela propõe casamento para se salvar, e ele leva a promessa a sério demais.',
+  studio:'david production',dir:'Takahiro Kamei',auth:'Oreko Tachibana (mangá)',eps:'Não divulgado (1ª temporada: 12 episódios)',
+  watch:'1ª temporada: Crunchyroll (disponibilidade no Brasil a confirmar). 2ª temporada: não divulgado.',prem:'2027, sem mês definido (Fuji TV, bloco Noitamina, no Japão)',
+  exp:['Lynn como Satoko e Kōki Uchiyama como Shinpei','Roteiros de Yūko Kakihara e design de personagens de Yukiko Aikei','Mangá original já concluído, com 13 volumes'],
+  url:'https://hotaru-anime.com/'}},
+{id:'rlg',img:'img/c186743.jpg',cat:'Trailer',date:'2026-12-25',
+ title:'4ª temporada de Railgun se chamará A Certain Scientific Railgun F',
+ sum:'Um novo teaser revelou o título e confirmou a volta do elenco principal. Ainda não há data de estreia.',
+ src:'https://www.animenewsnetwork.com/daily-briefs/2026-12-25/a-certain-scientific-railgun-season-4-new-teaser-announces-title/.245230',
+ f:{t:'A Certain Scientific Railgun F',jp:'とある科学の超電磁砲 F (Toaru Kagaku no Railgun F)',
+  syn:'Quarta temporada do spin-off de A Certain Magical Index centrado em Mikoto Misaka, a "Railgun", e suas amigas Kuroko, Uiharu e Saten. A trama da nova temporada não foi divulgada.',
+  studio:'J.C. Staff',dir:'Tatsuyuki Nagai',auth:'Kazuma Kamachi (história original) e Motoi Fuyukawa (mangá)',eps:'Não divulgado',
+  watch:'4ª temporada no Brasil: não divulgado',prem:'Sem data',
+  exp:['Rina Satō como Mikoto e Satomi Arai como Kuroko','Aki Toyosaki como Uiharu e Kanae Itō como Saten','Sequência de Railgun T, exibida a partir de janeiro de 2020'],
+  url:'https://toaru-project.com/'}},
+{id:'adv',img:'img/c205430.png',cat:'Trailer',date:'2026-12-25',
+ title:'I Lost My Adventurer\'s License ganha novo trailer e estreia em 7 de janeiro',
+ sum:'O segundo vídeo principal apresenta o encerramento "Okuru", da banda MONO NO AWARE. A Crunchyroll fará a transmissão simultânea.',
+ src:ANN+'2026-12-25/i-lost-my-adventurer-license-anime-new-video-unveils-mono-no-aware-ending-song/.245229',
+ f:{t:'I Lost My Adventurer\'s License',jp:'冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する (Bōkensha License o Hakudatsusareta Ossan)',
+  syn:'Douglas, antes um lendário mago de fortalecimento, foi expulso do grupo do herói e perdeu a licença de aventureiro. Vagando sem rumo, ele encontra Rabi, uma garotinha amaldiçoada, e começa uma nova aventura.',
+  studio:'Studio Palette',dir:'Yuki Inaba',auth:'Manimani Ononata (light novel), com ilustrações de Fuzichoco',eps:'Não divulgado',
+  watch:'Crunchyroll (simulcast anunciado; disponibilidade no Brasil a confirmar)',prem:'7/1/2027, às 24h no Japão (Tokyo MX)',
+  exp:['Hiroki Yasumoto como Douglas e Yuka Iguchi como Rabi','Abertura "Dekiai", de Satoko Shibata','Design de personagens de Kaori Yoshikawa'],
+  url:'https://boukensha-license-anime.com/'}},
 {id:'arc',img:'img/c185697.jpg',cat:'Trailer',date:'2026-12-24',
  title:'Arcanadea ganha trailer principal com músicas e estreia em 9 de janeiro',
  sum:'O anime baseado nos kits de montar da Kotobukiya mostrou a abertura "Dear You", de Sou, e o encerramento "Aimuchi", do SILENT SIREN. A Crunchyroll fará a transmissão simultânea.',
@@ -401,16 +431,6 @@ const NEWS=[
   watch:'3ª temporada no Brasil: não divulgado',prem:'Sem data',
   exp:['Vídeo e visual de anúncio já divulgados','Continuação da 2ª temporada, que teve o arco Seedrun','Equipe, elenco e estreia da nova temporada ainda a confirmar'],
   url:'https://tenken-anime.com/'}},
-{id:'rtn',img:null,cat:'Nova temporada',date:'2026-12-23',
- title:'A Returner\'s Magic Should Be Special terá 3ª temporada',
- sum:'A continuação foi anunciada com um trailer logo após o fim da 2ª temporada. A estreia ainda não tem data.',
- src:ANN+'2026-12-23/a-returner-magic-should-be-special-anime-gets-3rd-season/.245174',
- f:{t:'A Returner\'s Magic Should Be Special — 3ª temporada',jp:'帰還者の魔法は特別です (Kikansha no Mahō wa Tokubetsu Desu)',
-  syn:'Depois que seu grupo falha em salvar o mundo do Mundo das Sombras, o mago Desir Herman volta treze anos no tempo. Ele reúne os companheiros outra vez para impedir a catástrofe.',
-  studio:'Não divulgado (2ª temporada: Arvo Animation)',dir:'Não divulgado (2ª temporada: Taishi Kawaguchi)',auth:'Usonan (história original) e Wookjakga (webtoon)',eps:'Não divulgado',
-  watch:'Temporadas anteriores: Crunchyroll. 3ª temporada: a confirmar.',prem:'Sem data',
-  exp:['Trailer de anúncio já divulgado','Continuação da 2ª temporada, encerrada em dezembro de 2026','Equipe, elenco e estreia da nova temporada ainda a confirmar'],
-  url:'https://returners-magic.com/'}},
 {id:'skr',img:'img/c197620.png',cat:'Trailer',date:'2026-12-23',
  title:'Sekiro: No Defeat estreia em 6 de janeiro com vídeo e abertura de KITAMI',
  sum:'O anime do jogo da FromSoftware terá 8 episódios e abertura "KIN-GYO". A Crunchyroll transmite fora do Japão.',
@@ -420,27 +440,7 @@ const NEWS=[
   studio:'Qzil.la',dir:'Kenichi Kutsuna',auth:'Baseado no jogo da FromSoftware (direção de Hidetaka Miyazaki)',eps:'8 episódios',
   watch:'Crunchyroll',prem:'6/1/2027 (Tokyo MX, 22h30 no Japão)',
   exp:['Abertura "KIN-GYO", de KITAMI (projeto solo de Reiji Okamoto, do OKAMOTO\'S)','Elenco dos jogos de volta: Daisuke Namikawa (Sekiro), Miyuki Satō (Kuro) e Kenjirō Tsuda (Genichiro)','Roteiro de Takuya Satou e música de Shūta Hasunuma'],
-  url:'https://sekiro-anime.jp/'}},
-{id:'mdl',img:'img/c206298.png',cat:'Filme',date:'2026-12-23',
- title:'Filme de Medalist ganha trailer completo com música de Tatsuya Kitani',
- sum:'O longa estreia em 19 de fevereiro no Japão e continua a história após a 2ª temporada.',
- src:ANN+'2026-12-23/medalist-anime-film-full-trailer-unveils-tatsuya-kitani-theme-song/.245161',
- f:{t:'Medalist — O Filme',jp:'劇場版 メダリスト (Gekijōban Medalist)',
-  syn:'Inori Yuitsuka sonha em ser patinadora artística e treina com o técnico Tsukasa Akeuraji. O filme se passa depois do fim da 2ª temporada da série.',
-  studio:'ENGI (segundo o AniList)',dir:'Não divulgado nas fontes consultadas',auth:'Tsurumaikada (mangá)',eps:'Filme',
-  watch:'Série: Disney+. Filme no Brasil: sem data.',prem:'19/2/2027 (Japão)',
-  exp:['Música-tema "Yakan Hikō", de Tatsuya Kitani','Elenco e equipe da série de TV voltam','Novo visual principal divulgado pela Kadokawa'],
-  url:'https://medalist-pr.com/'}},
-{id:'slm',img:'img/c217331.jpg',cat:'Nova temporada',date:'2026-12-22',
- title:'Slime: 4ª temporada volta em julho de 2027 e spin-off de Clayman sai em abril',
- sum:'As partes 3 e 4 serão exibidas em sequência a partir de julho de 2027 e a parte final chega em abril de 2028. O spin-off "Clayman Revenge" ganhou vídeo.',
- src:ANN+'2026-12-22/that-time-i-got-reincarnated-as-a-slime-anime-season-4-reveals-debuts-for-parts-4-5-clayman-revenge-/.245127',
- f:{t:'That Time I Got Reincarnated as a Slime — 4ª temporada',jp:'転生したらスライムだった件 第4期 (Tensei Shitara Slime Datta Ken)',
-  syn:'Satoru Mikami morre e renasce como um slime em outro mundo. Como Rimuru Tempest, ele constrói uma nação de monstros e lida com reinos e lordes demônios.',
-  studio:'8-Bit',dir:'Não divulgado nas fontes consultadas',auth:'Fuse (light novel)',eps:'Exibição em partes: partes 3 e 4 em julho de 2027, parte 5 (final) em abril de 2028',
-  watch:'Crunchyroll',prem:'Partes 1 e 2 estrearam em 3/4/2026; parte 3 em julho de 2027 (Japão)',
-  exp:['Partes 3 e 4 exibidas sem pausa','Spin-off "Clayman Revenge" em abril de 2027, com Takehito Koyasu como Clayman','Kazuya Nakai, Aki Toyosaki e Rina Hidaka no elenco do spin-off'],
-  url:'https://www.ten-sura.com/anime/tensura'}}
+  url:'https://sekiro-anime.jp/'}}
 ];
 
 const HERO=[
@@ -481,7 +481,7 @@ const ARTS=[
 ];
 
 const SOURCES=[
-['Anime News Network — Arcanadea',NEWS[0].src],['Anime News Network — Promise Me the Spotlight',NEWS[1].src],['Anime News Network — Fall in Love, You False Angels',NEWS[2].src],['Anime News Network — Reincarnated as a Sword 3ª temporada',NEWS[3].src],['Anime News Network — A Returner\'s Magic Should Be Special 3ª temporada',NEWS[4].src],['Anime News Network — Sekiro: No Defeat',NEWS[5].src],['Anime News Network — Medalist — O Filme',NEWS[6].src],['Anime News Network — Slime 4ª temporada',NEWS[7].src],
+['Anime News Network — Firefly Wedding 2ª temporada',NEWS[0].src],['Anime News Network — A Certain Scientific Railgun F',NEWS[1].src],['Anime News Network — I Lost My Adventurer\'s License',NEWS[2].src],['Anime News Network — Arcanadea',NEWS[3].src],['Anime News Network — Promise Me the Spotlight',NEWS[4].src],['Anime News Network — Fall in Love, You False Angels',NEWS[5].src],['Anime News Network — Reincarnated as a Sword 3ª temporada',NEWS[6].src],['Anime News Network — Sekiro: No Defeat',NEWS[7].src],
 ['AniList — temporada de outono 2026','https://anilist.co/search/anime?year=2026&season=FALL'],['AniList — temporada de inverno 2027','https://anilist.co/search/anime?year=2027&season=WINTER'],['AniList — próximos lançamentos','https://anilist.co/search/anime/upcoming'],
 ['Netflix — planos e preços (Brasil)','https://help.netflix.com/pt/node/24926'],['Amazon Prime Brasil','https://www.amazon.com.br/amazonprime'],['Disney+ Brasil','https://www.disneyplus.com/pt-br'],['Game Over Drive — planos da Crunchyroll em 2026','https://gameoverdrive.com.br/crunchyroll-planos-precos-assinaturas-brasil-2026/'],
 ['Blog BBM — JBC pré-venda de dezembro','https://blogbbm.com/2026/11/06/jbc-inicia-pre-venda-de-varias-obras-para-dezembro/'],['Blog BBM — NewPOP pré-venda 12/2026','https://blogbbm.com/2026/11/07/newpop-inicia-pre-vendas-para-12-2026/'],['J-Wave — Panini na CCXP26','https://www.jwave.com.br/2026/12/ccxp26-panini-tera-mangas-com-40-de-desconto-edicoes-exclusivas-autografos-e-anuncios-para-2027/']
